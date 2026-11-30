@@ -2,214 +2,234 @@ import { site } from "@repo/config";
 import {
   destinations,
   enquiryMailto,
-  featuredPlatform,
   heroChips,
   metrics,
-  otherPlatforms,
+  orderedProfiles,
   particulars,
-  sections,
 } from "./content";
-import { ArrowIcon, ProfileIcon } from "./icons";
+import { ArrowIcon, ArrowUpRight, ProfileIcon } from "./icons";
+
+const firstName = site.name.split(" ")[0] ?? site.name;
+
+function SectionHeading({
+  number,
+  eyebrow,
+  title,
+  note,
+}: {
+  number: string;
+  eyebrow: string;
+  title: string;
+  note?: string;
+}) {
+  return (
+    <div className="section-heading">
+      <div>
+        <span className="section-number">{number}</span>
+        <span className="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+      </div>
+      {note ? <p>{note}</p> : null}
+    </div>
+  );
+}
 
 export default function LinksPage() {
   return (
-    <>
-      <a className="skip-link" href="#profile">
+    <main className="site-shell">
+      <a className="skip-link" href="#top">
         Skip to content
       </a>
 
-      <header className="masthead">
-        <a className="wordmark" href={site.linksOrigin}>
-          ash<span>.</span>
+      <header className="topbar">
+        <a className="wordmark" href={site.linksOrigin} aria-label={`${site.brand} home`}>
+          ash<span>BYTES</span>
         </a>
-        <nav className="section-nav" aria-label="On this page">
-          {sections.map((section) => (
-            <a href={`#${section.id}`} key={section.id}>
-              {section.label}
-            </a>
-          ))}
+        <nav aria-label="On this page">
+          <a href="#particulars">Particulars</a>
+          <a href="#work">Work</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#enquiries">Enquiries</a>
         </nav>
-        <a className="masthead-enquire" href={enquiryMailto}>
-          Enquire
+        <a className="talk-button" href={enquiryMailto}>
+          Enquire <ArrowUpRight size={15} />
         </a>
       </header>
 
-      <main className="page">
-        <section className="hero" id="profile" aria-labelledby="profile-title">
-          <figure className="portrait-stage">
-            <img
-              className="portrait"
-              src={site.photo}
-              alt={`Portrait of ${site.name}`}
-              width="480"
-              height="600"
-            />
-          </figure>
+      <div className="page-wrap" id="top">
+        <a className="back-link" href={site.origin} target="_blank" rel="noopener noreferrer">
+          <ArrowIcon size={15} /> THE PORTFOLIO
+        </a>
 
+        <section className="hero" aria-labelledby="profile-title">
+          <div className="portrait-wrap">
+            <img className="portrait" src={site.photo} alt={`Portrait of ${site.name}`} />
+            <span className="portrait-index">
+              {site.brand} <span>—</span> 2026
+            </span>
+          </div>
           <div className="hero-copy">
-            <p className="kicker">
-              <span>Creator profile</span>
-              <span aria-hidden="true">/</span>
-              <span>{site.brand}</span>
-            </p>
+            <div className="eyebrow hero-eyebrow">
+              <i /> CREATOR PROFILE — {site.brand.toUpperCase()}
+            </div>
             <h1 id="profile-title">{site.name}</h1>
-            <p className="hero-tagline">{site.tagline}</p>
-            <p className="hero-note">
-              A single place for the platforms, work, and conversations that make up {site.brand}.
-            </p>
-
-            <ul className="chip-row">
+            <div className="chips">
               {heroChips.map((chip) => (
-                <li key={chip.id}>
-                  <a href={chip.href} target="_blank" rel="noopener noreferrer">
-                    {chip.label}
-                  </a>
-                </li>
+                <a className="chip" href={chip.href} target="_blank" rel="noopener noreferrer" key={chip.id}>
+                  {chip.label} <ArrowUpRight size={12} />
+                </a>
               ))}
-            </ul>
-
+              <span className="chip">{site.tagline}</span>
+            </div>
+            <p className="bio">
+              A single place for the platforms, work, and conversations
+              <br className="desktop-break" /> that make up {site.brand}.
+            </p>
             <div className="hero-actions">
-              <a className="action action--primary" href={enquiryMailto}>
-                <span>Start a conversation</span>
-                <ArrowIcon />
+              <a className="primary-button" href="#enquiries">
+                Enquire about {firstName} <ArrowUpRight size={16} />
               </a>
-              <a className="action" href={site.origin} target="_blank" rel="noopener noreferrer">
-                <span>Open portfolio</span>
-                <ArrowIcon />
+              <a className="outline-button" href={site.origin} target="_blank" rel="noopener noreferrer">
+                Open portfolio <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
         </section>
 
-        <section className="metric-tape" aria-labelledby="signals-title">
-          <h2 id="signals-title" className="visually-hidden">
-            Signals
-          </h2>
-          <ul>
-            {metrics.map((metric) => (
-              <li key={metric.label}>
-                <strong>{metric.value}</strong>
-                <span>{metric.label}</span>
-              </li>
-            ))}
-          </ul>
+        <section className="stats" aria-label="Signals">
+          {metrics.map((metric) => (
+            <div className="stat" key={metric.label}>
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+            </div>
+          ))}
         </section>
 
-        <section className="block" id="particulars" aria-labelledby="particulars-title">
-          <header className="block-head">
-            <h2 id="particulars-title">
-              At a <em>glance.</em>
-            </h2>
-          </header>
-          <dl className="particulars">
+        <section className="content-section particulars" id="particulars">
+          <SectionHeading number="01" eyebrow="THE PARTICULARS" title="At a glance." />
+          <div className="details-grid">
             {particulars.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>
-                  {"href" in row && row.href ? (
-                    <a href={row.href}>{row.value}</a>
-                  ) : (
-                    row.value
-                  )}
-                </dd>
+              <div className="detail" key={row.label}>
+                <span>{row.label}</span>
+                <strong>
+                  {row.href ? <a href={row.href}>{row.value}</a> : row.value}
+                </strong>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
 
-        <section className="block" id="destinations" aria-labelledby="destinations-title">
-          <header className="block-head block-head--split">
-            <h2 id="destinations-title">
-              Where the work <em>lives.</em>
-            </h2>
-            <p className="block-lede">Canonical destinations from shared profile data — not a campaign reel.</p>
-          </header>
-          <ol className="work-grid">
-            {destinations.map((item) => (
-              <li key={item.id}>
-                <a href={item.href} target="_blank" rel="noopener noreferrer">
-                  <span className={`work-media work-media--${item.visual}`}>
-                    {item.visual === "photo" ? (
-                      <img src={site.photo} alt="" width="640" height="800" />
-                    ) : null}
+        <section className="content-section work-section" id="work">
+          <SectionHeading
+            number="02"
+            eyebrow="SELECTED WORK"
+            title="Where the work lives."
+            note={`${destinations.length} CANONICAL DESTINATIONS  ·  FROM SHARED PROFILE DATA`}
+          />
+          <div className="campaign-grid">
+            {destinations.map((item, index) => (
+              <a className="campaign-card" href={item.href} target="_blank" rel="noopener noreferrer" key={item.id}>
+                <div className={`campaign-image campaign-image--${item.visual}`}>
+                  {item.visual === "photo" ? (
+                    <img src={site.photo} alt="" />
+                  ) : null}
+                  <span className="play-button">
+                    <ArrowUpRight size={16} />
                   </span>
-                  <span className="work-copy">
-                    <span className="work-kicker">{item.kicker}</span>
-                    <span className="work-title">{item.title}</span>
-                    <span className="work-detail">{item.detail}</span>
+                  <span className="campaign-number">0{index + 1}</span>
+                </div>
+                <div className="campaign-meta">
+                  <span>{item.kicker}</span>
+                  <span>{site.brand}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <div className="campaign-results">
+                  <span>
+                    {item.detail} <small>DETAIL</small>
                   </span>
-                </a>
-              </li>
+                  <ArrowUpRight size={15} />
+                </div>
+              </a>
             ))}
-          </ol>
+          </div>
         </section>
 
-        <section className="block" id="platforms" aria-labelledby="platforms-title">
-          <header className="block-head block-head--split">
-            <h2 id="platforms-title">
-              Also on <em>other platforms.</em>
-            </h2>
-          </header>
-          <div className="platform-stage">
+        <section className="content-section same-creator" id="platforms">
+          <SectionHeading number="03" eyebrow="SAME CREATOR" title="Also on other platforms." />
+          {orderedProfiles.map((profile) => (
             <a
-              className="platform-feature"
-              href={featuredPlatform.url}
+              className="creator-row"
+              href={profile.url}
               target="_blank"
               rel="noopener noreferrer"
+              key={profile.id}
             >
-              <img src={site.photo} alt="" width="640" height="800" />
-              <span>
-                <span className="platform-label">{featuredPlatform.label}</span>
-                <span className="platform-handle">{featuredPlatform.handle}</span>
+              <div className="mini-avatar">
+                <ProfileIcon icon={profile.icon} />
+              </div>
+              <div>
+                <span>{profile.label.toUpperCase()}</span>
+                <strong>
+                  {site.name} <span className="muted">· on {profile.label}</span>
+                </strong>
+              </div>
+              <strong className="creator-followers">
+                {profile.handle} <small>HANDLE</small>
+              </strong>
+              <span className="row-arrow">
+                <ArrowUpRight size={18} />
               </span>
             </a>
-            <nav className="platform-list" aria-label="More platforms">
-              {otherPlatforms.map((profile) => (
-                <a
-                  href={profile.url}
-                  key={profile.id}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="platform-icon">
-                    <ProfileIcon icon={profile.icon} />
-                  </span>
-                  <span>
-                    <span className="platform-label">{profile.label}</span>
-                    <span className="platform-handle">{profile.handle}</span>
-                  </span>
-                  <ArrowIcon />
-                </a>
-              ))}
-            </nav>
-          </div>
+          ))}
         </section>
 
-        <section className="block contact" id="contact" aria-labelledby="contact-title">
-          <header className="block-head">
-            <h2 id="contact-title">
-              Book a <em>conversation.</em>
+        <section className="enquiry" id="enquiries">
+          <div className="enquiry-left">
+            <div className="eyebrow">
+              <span className="section-number">04</span> ENQUIRIES
+            </div>
+            <h2>
+              Book
+              <br />
+              <em>{firstName}.</em>
             </h2>
-            <p className="block-lede">
-              Opens your email app to {site.email}. There is no talent desk in front of this page.
-            </p>
-          </header>
-          <div className="enquire-card">
-            <p className="enquire-kicker">Direct line</p>
-            <p className="enquire-copy">One thread for work, availability, and anything you want to build.</p>
-            <a className="action action--primary action--wide" href={enquiryMailto}>
-              <span>Write to {site.name}</span>
-              <ArrowIcon />
+            <p>Opens your email app to {site.email}. There is no talent desk in front of this page.</p>
+            <a className="primary-button" href={enquiryMailto}>
+              Start an enquiry <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div className="manager-card">
+            <div className="manager-icon">
+              <ArrowUpRight size={18} />
+            </div>
+            <span className="eyebrow">DIRECT LINE</span>
+            <h3>
+              Write to
+              <br />
+              {site.name}.
+            </h3>
+            <p>One thread for work, availability, and anything you want to build.</p>
+            <a href={`mailto:${site.email}`}>
+              {site.email} <ArrowUpRight size={14} />
             </a>
           </div>
         </section>
-      </main>
+      </div>
 
-      <footer className="colophon">
-        <span>{site.brand}</span>
-        <span className="colophon-rule" aria-hidden="true" />
-        <span>Updated {site.lastUpdated}</span>
+      <footer className="footer" id="footer">
+        <a className="wordmark" href={site.linksOrigin}>
+          ash<span>BYTES</span>
+        </a>
+        <p>
+          {site.tagline}.
+          <br />
+          Find Ashish around the web.
+        </p>
+        <a href={enquiryMailto}>
+          LET&apos;S MAKE SOMETHING MOVE <ArrowUpRight size={14} />
+        </a>
+        <span>UPDATED {site.lastUpdated.toUpperCase()}</span>
       </footer>
-    </>
+    </main>
   );
 }

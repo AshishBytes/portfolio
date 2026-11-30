@@ -60,10 +60,18 @@ export function ProfileIcon({ icon }: { icon: (typeof profiles)[number]["icon"] 
   }
 }
 
-export function ArrowIcon() {
+export function ArrowIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width={size} height={size} fill="none">
       <path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ArrowUpRight({ size = 16 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none">
+      <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

@@ -73,9 +73,6 @@ export const destinations = [
   },
 ];
 
-export const featuredPlatform = instagram;
-export const otherPlatforms = orderedProfiles.filter((profile) => profile.id !== "instagram");
-
 export const enquiryMailto = `mailto:${site.email}?subject=${encodeURIComponent(`Hello from ${site.brand}`)}`;
 
 export const sections = [
