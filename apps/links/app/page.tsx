@@ -1,165 +1,215 @@
-import { profiles, site } from "@repo/config";
-
-const profileOrder = ["instagram", "youtube", "github", "x", "linkedin", "email"];
-const orderedProfiles = profileOrder
-  .map((id) => profiles.find((profile) => profile.id === id))
-  .filter((profile) => profile !== undefined);
-
-function ProfileIcon({ icon }: { icon: (typeof profiles)[number]["icon"] }) {
-  const common = {
-    "aria-hidden": true as const,
-    fill: "none",
-    height: 24,
-    stroke: "currentColor",
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    strokeWidth: 1.7,
-    viewBox: "0 0 24 24",
-    width: 24,
-  };
-
-  switch (icon) {
-    case "instagram":
-      return (
-        <svg {...common}>
-          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.7" cy="6.5" r=".8" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "youtube":
-      return (
-        <svg {...common}>
-          <rect x="2.5" y="5" width="19" height="14" rx="4" />
-          <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "github":
-      return (
-        <svg {...common}>
-          <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.7S17.6 1 15 3.6a13.4 13.4 0 0 0-7 0C5.4 1 4.2 1.2 4.2 1.2a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 18v4" transform="translate(1 0) scale(.92)" />
-        </svg>
-      );
-    case "x":
-      return (
-        <svg {...common}>
-          <path d="M4 4h4.5L20 20h-4.5L4 4Zm0 16 6.2-7.1M13.8 11.1 20 4" />
-        </svg>
-      );
-    case "linkedin":
-      return (
-        <svg {...common}>
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <path d="M7.5 10v7M7.5 7v.1M11.5 17v-7h3v1.2a2.5 2.5 0 0 1 5 0V17" />
-        </svg>
-      );
-    case "mail":
-      return (
-        <svg {...common}>
-          <rect x="3" y="5" width="18" height="14" rx="3" />
-          <path d="m4 7 8 6 8-6" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
-      <path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import { site } from "@repo/config";
+import {
+  destinations,
+  enquiryMailto,
+  featuredPlatform,
+  heroChips,
+  metrics,
+  otherPlatforms,
+  particulars,
+  sections,
+} from "./content";
+import { ArrowIcon, ProfileIcon } from "./icons";
 
 export default function LinksPage() {
   return (
-    <main className="page-shell">
-      <div className="page-glow" aria-hidden="true" />
-      <div className="links-card">
-        <header className="masthead" aria-label="Ashish Singh links">
-          <span className="masthead-mark" aria-hidden="true">ash.</span>
-          <span className="masthead-rule" aria-hidden="true" />
-          <span className="masthead-label">Find me around</span>
-        </header>
+    <>
+      <a className="skip-link" href="#profile">
+        Skip to content
+      </a>
 
-        <section className="profile-section" aria-labelledby="profile-title">
-          <div className="profile-intro">
-            <div className="portrait-wrap">
-              <span className="portrait-orbit" aria-hidden="true" />
-              {/* The profile photo is shipped in this app's public directory. */}
-              <img className="portrait" src={site.photo} alt={`Portrait of ${site.name}`} width="112" height="112" />
-              <span className="portrait-status" aria-hidden="true" />
-            </div>
-            <div className="profile-copy">
-              <p className="profile-kicker">SOCIAL <span>·</span> CONTACT</p>
-              <h1 id="profile-title">{site.name}</h1>
-              <p className="profile-tagline">{site.tagline}</p>
+      <header className="masthead">
+        <a className="wordmark" href={site.linksOrigin}>
+          ash<span>.</span>
+        </a>
+        <nav className="section-nav" aria-label="On this page">
+          {sections.map((section) => (
+            <a href={`#${section.id}`} key={section.id}>
+              {section.label}
+            </a>
+          ))}
+        </nav>
+        <a className="masthead-enquire" href={enquiryMailto}>
+          Enquire
+        </a>
+      </header>
+
+      <main className="page">
+        <section className="hero" id="profile" aria-labelledby="profile-title">
+          <figure className="portrait-stage">
+            <img
+              className="portrait"
+              src={site.photo}
+              alt={`Portrait of ${site.name}`}
+              width="480"
+              height="600"
+            />
+          </figure>
+
+          <div className="hero-copy">
+            <p className="kicker">
+              <span>Creator profile</span>
+              <span aria-hidden="true">/</span>
+              <span>{site.brand}</span>
+            </p>
+            <h1 id="profile-title">{site.name}</h1>
+            <p className="hero-tagline">{site.tagline}</p>
+            <p className="hero-note">
+              A single place for the platforms, work, and conversations that make up {site.brand}.
+            </p>
+
+            <ul className="chip-row">
+              {heroChips.map((chip) => (
+                <li key={chip.id}>
+                  <a href={chip.href} target="_blank" rel="noopener noreferrer">
+                    {chip.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hero-actions">
+              <a className="action action--primary" href={enquiryMailto}>
+                <span>Start a conversation</span>
+                <ArrowIcon />
+              </a>
+              <a className="action" href={site.origin} target="_blank" rel="noopener noreferrer">
+                <span>Open portfolio</span>
+                <ArrowIcon />
+              </a>
             </div>
           </div>
-
-          <nav className="featured-links" aria-label="Featured links">
-            <a className="featured-tile featured-tile--portfolio" href={site.origin} target="_blank" rel="noopener noreferrer">
-              <span className="featured-icon" aria-hidden="true">↗</span>
-              <span className="featured-copy">
-                <span className="featured-eyebrow">Selected work</span>
-                <span className="featured-title">Portfolio</span>
-              </span>
-              <span className="featured-arrow"><ArrowIcon /></span>
-            </a>
-            {site.blogLive && (
-              <a className="featured-tile featured-tile--blog" href={`${site.origin}/blog`} target="_blank" rel="noopener noreferrer">
-                <span className="featured-icon featured-icon--blog" aria-hidden="true">Aa</span>
-                <span className="featured-copy">
-                  <span className="featured-eyebrow">Notes &amp; ideas</span>
-                  <span className="featured-title">Blog</span>
-                </span>
-                <span className="featured-arrow"><ArrowIcon /></span>
-              </a>
-            )}
-          </nav>
-
-          <nav className="social-links" aria-label="Social and contact links">
-            {orderedProfiles.map((profile, index) => (
-              <a
-                className="social-tile"
-                href={profile.url}
-                key={profile.id}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ "--item-index": index } as React.CSSProperties}
-              >
-                <span className={`social-icon social-icon--${profile.id}`}>
-                  <ProfileIcon icon={profile.icon} />
-                </span>
-                <span className="social-copy">
-                  <span className="social-name">{profile.label}</span>
-                  <span className="social-handle">{profile.handle}</span>
-                </span>
-                <span className="social-arrow"><ArrowIcon /></span>
-              </a>
-            ))}
-          </nav>
         </section>
 
-        <footer className="page-footer">
-          <span>
+        <section className="metric-tape" aria-labelledby="signals-title">
+          <h2 id="signals-title" className="visually-hidden">
+            Signals
+          </h2>
+          <ul>
+            {metrics.map((metric) => (
+              <li key={metric.label}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="block" id="particulars" aria-labelledby="particulars-title">
+          <header className="block-head">
+            <h2 id="particulars-title">
+              At a <em>glance.</em>
+            </h2>
+          </header>
+          <dl className="particulars">
+            {particulars.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>
+                  {"href" in row && row.href ? (
+                    <a href={row.href}>{row.value}</a>
+                  ) : (
+                    row.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="block" id="destinations" aria-labelledby="destinations-title">
+          <header className="block-head block-head--split">
+            <h2 id="destinations-title">
+              Where the work <em>lives.</em>
+            </h2>
+            <p className="block-lede">Canonical destinations from shared profile data — not a campaign reel.</p>
+          </header>
+          <ol className="work-grid">
+            {destinations.map((item) => (
+              <li key={item.id}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  <span className={`work-media work-media--${item.visual}`}>
+                    {item.visual === "photo" ? (
+                      <img src={site.photo} alt="" width="640" height="800" />
+                    ) : null}
+                  </span>
+                  <span className="work-copy">
+                    <span className="work-kicker">{item.kicker}</span>
+                    <span className="work-title">{item.title}</span>
+                    <span className="work-detail">{item.detail}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="block" id="platforms" aria-labelledby="platforms-title">
+          <header className="block-head block-head--split">
+            <h2 id="platforms-title">
+              Also on <em>other platforms.</em>
+            </h2>
+          </header>
+          <div className="platform-stage">
             <a
-              href="https://github.com/AshishBytes"
+              className="platform-feature"
+              href={featuredPlatform.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "inherit", textDecoration: "none" }}
             >
-              AshishBytes
+              <img src={site.photo} alt="" width="640" height="800" />
+              <span>
+                <span className="platform-label">{featuredPlatform.label}</span>
+                <span className="platform-handle">{featuredPlatform.handle}</span>
+              </span>
             </a>
-          </span>
-          <span className="footer-dot" aria-hidden="true" />
-          <span>Links</span>
-          <span className="footer-dot" aria-hidden="true" />
-          <span style={{ fontSize: "0.8em", opacity: 0.7 }}>Updated {site.lastUpdated}</span>
-        </footer>
-      </div>
-    </main>
+            <nav className="platform-list" aria-label="More platforms">
+              {otherPlatforms.map((profile) => (
+                <a
+                  href={profile.url}
+                  key={profile.id}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="platform-icon">
+                    <ProfileIcon icon={profile.icon} />
+                  </span>
+                  <span>
+                    <span className="platform-label">{profile.label}</span>
+                    <span className="platform-handle">{profile.handle}</span>
+                  </span>
+                  <ArrowIcon />
+                </a>
+              ))}
+            </nav>
+          </div>
+        </section>
+
+        <section className="block contact" id="contact" aria-labelledby="contact-title">
+          <header className="block-head">
+            <h2 id="contact-title">
+              Book a <em>conversation.</em>
+            </h2>
+            <p className="block-lede">
+              Opens your email app to {site.email}. There is no talent desk in front of this page.
+            </p>
+          </header>
+          <div className="enquire-card">
+            <p className="enquire-kicker">Direct line</p>
+            <p className="enquire-copy">One thread for work, availability, and anything you want to build.</p>
+            <a className="action action--primary action--wide" href={enquiryMailto}>
+              <span>Write to {site.name}</span>
+              <ArrowIcon />
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="colophon">
+        <span>{site.brand}</span>
+        <span className="colophon-rule" aria-hidden="true" />
+        <span>Updated {site.lastUpdated}</span>
+      </footer>
+    </>
   );
 }
