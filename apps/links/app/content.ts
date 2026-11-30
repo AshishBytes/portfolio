@@ -14,9 +14,11 @@ function profileById(id: (typeof profiles)[number]["id"]) {
   return profile;
 }
 
-const github = profileById("github");
 const instagram = profileById("instagram");
 const youtube = profileById("youtube");
+const github = profileById("github");
+
+export const instagramProfile = instagram;
 
 export const heroChips = [instagram, youtube, github].map((profile) => ({
   id: profile.id,
@@ -32,7 +34,7 @@ export const metrics = [
 ] as const;
 
 const particularRows: { label: string; value: string; href?: string }[] = [
-  { label: "Practice", value: site.tagline },
+  { label: "Profile", value: "Instagram portfolio" },
   { label: "Brand", value: site.brand },
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "Last updated", value: site.lastUpdated },
@@ -42,42 +44,23 @@ export const particulars = site.discordBotVerified
   ? [...particularRows, { label: "Discord bots", value: "Verified" }]
   : particularRows;
 
-export const destinations = [
-  {
-    id: "portfolio",
-    kicker: "Engineering site",
-    title: "Portfolio",
-    detail: site.tagline,
-    href: site.origin,
-    visual: "photo" as const,
-  },
-  ...(site.blogLive
-    ? [
-        {
-          id: "blog",
-          kicker: "Writing",
-          title: "Blog",
-          detail: "Notes from the public site",
-          href: `${site.origin}/blog`,
-          visual: "grid" as const,
-        },
-      ]
-    : []),
-  {
-    id: "github",
-    kicker: "Source",
-    title: "GitHub",
-    detail: github.handle,
-    href: github.url,
-    visual: "grid" as const,
-  },
-];
+export type Reel = {
+  id: string;
+  title: string;
+  href: string;
+  label: string;
+  date?: string;
+  image?: string;
+};
+
+// Add only Ashish-owned Instagram reel URLs and approved labels here.
+export const reels: readonly Reel[] = [];
 
 export const enquiryMailto = `mailto:${site.email}?subject=${encodeURIComponent(`Hello from ${site.brand}`)}`;
 
 export const sections = [
   { id: "particulars", label: "Particulars", index: "01" },
-  { id: "destinations", label: "Destinations", index: "02" },
+  { id: "reels", label: "Reels", index: "02" },
   { id: "platforms", label: "Platforms", index: "03" },
-  { id: "contact", label: "Contact", index: "04" },
+  { id: "enquiries", label: "Enquiries", index: "04" },
 ] as const;

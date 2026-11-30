@@ -1,13 +1,14 @@
 import { site } from "@repo/config";
 import {
-  destinations,
   enquiryMailto,
   heroChips,
+  instagramProfile,
   metrics,
   orderedProfiles,
   particulars,
+  reels,
 } from "./content";
-import { ArrowIcon, ArrowUpRight, ProfileIcon } from "./icons";
+import { ArrowUpRight, ProfileIcon } from "./icons";
 
 const firstName = site.name.split(" ")[0] ?? site.name;
 
@@ -47,7 +48,7 @@ export default function LinksPage() {
         </a>
         <nav aria-label="On this page">
           <a href="#particulars">Particulars</a>
-          <a href="#work">Work</a>
+          <a href="#reels">Reels</a>
           <a href="#platforms">Platforms</a>
           <a href="#enquiries">Enquiries</a>
         </nav>
@@ -57,10 +58,6 @@ export default function LinksPage() {
       </header>
 
       <div className="page-wrap" id="top">
-        <a className="back-link" href={site.origin} target="_blank" rel="noopener noreferrer">
-          <ArrowIcon size={15} /> THE PORTFOLIO
-        </a>
-
         <section className="hero" aria-labelledby="profile-title">
           <div className="portrait-wrap">
             <img className="portrait" src={site.photo} alt={`Portrait of ${site.name}`} />
@@ -79,18 +76,14 @@ export default function LinksPage() {
                   {chip.label} <ArrowUpRight size={12} />
                 </a>
               ))}
-              <span className="chip">{site.tagline}</span>
             </div>
             <p className="bio">
-              A single place for the platforms, work, and conversations
+              A single place for the platforms, reels, and conversations
               <br className="desktop-break" /> that make up {site.brand}.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="#enquiries">
                 Enquire about {firstName} <ArrowUpRight size={16} />
-              </a>
-              <a className="outline-button" href={site.origin} target="_blank" rel="noopener noreferrer">
-                Open portfolio <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -119,39 +112,39 @@ export default function LinksPage() {
           </div>
         </section>
 
-        <section className="content-section work-section" id="work">
+        <section className="content-section reels-section" id="reels">
           <SectionHeading
             number="02"
-            eyebrow="SELECTED WORK"
-            title="Where the work lives."
-            note={`${destinations.length} CANONICAL DESTINATIONS  ·  FROM SHARED PROFILE DATA`}
+            eyebrow="INSTAGRAM PORTFOLIO"
+            title="The reel shelf."
+            note={reels.length > 0 ? `${reels.length} REELS  ·  CURATED POSTS` : "REELS WILL APPEAR HERE ONCE LINKS ARE ADDED"}
           />
-          <div className="campaign-grid">
-            {destinations.map((item, index) => (
-              <a className="campaign-card" href={item.href} target="_blank" rel="noopener noreferrer" key={item.id}>
-                <div className={`campaign-image campaign-image--${item.visual}`}>
-                  {item.visual === "photo" ? (
-                    <img src={site.photo} alt="" />
-                  ) : null}
-                  <span className="play-button">
-                    <ArrowUpRight size={16} />
-                  </span>
-                  <span className="campaign-number">0{index + 1}</span>
-                </div>
-                <div className="campaign-meta">
-                  <span>{item.kicker}</span>
-                  <span>{site.brand}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <div className="campaign-results">
-                  <span>
-                    {item.detail} <small>DETAIL</small>
-                  </span>
-                  <ArrowUpRight size={15} />
-                </div>
+          {reels.length > 0 ? (
+            <div className="reel-grid">
+              {reels.map((reel, index) => (
+                <a className="reel-card" href={reel.href} target="_blank" rel="noopener noreferrer" key={reel.id}>
+                  <div className="reel-image">
+                    {reel.image ? <img src={reel.image} alt={reel.title} /> : <span className="reel-placeholder">{reel.label}</span>}
+                    <span className="play-button"><ArrowUpRight size={16} /></span>
+                    <span className="campaign-number">0{index + 1}</span>
+                  </div>
+                  <div className="campaign-meta"><span>{reel.label}</span><span>{reel.date ?? "INSTAGRAM"}</span></div>
+                  <h3>{reel.title}</h3>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="reel-empty">
+              <span className="reel-empty-index">01</span>
+              <div>
+                <h3>Your reels go here.</h3>
+                <p>Add approved Instagram reel URLs to the local content model when they are ready.</p>
+              </div>
+              <a className="outline-button" href={instagramProfile.url} target="_blank" rel="noopener noreferrer">
+                Open Instagram <ArrowUpRight size={16} />
               </a>
-            ))}
-          </div>
+            </div>
+          )}
         </section>
 
         <section className="content-section same-creator" id="platforms">
@@ -208,7 +201,7 @@ export default function LinksPage() {
               <br />
               {site.name}.
             </h3>
-            <p>One thread for work, availability, and anything you want to build.</p>
+            <p>One thread for collaborations, availability, and anything you want to build.</p>
             <a href={`mailto:${site.email}`}>
               {site.email} <ArrowUpRight size={14} />
             </a>
@@ -221,7 +214,7 @@ export default function LinksPage() {
           ash<span>BYTES</span>
         </a>
         <p>
-          {site.tagline}.
+          Instagram portfolio · reels and social links.
           <br />
           Find Ashish around the web.
         </p>

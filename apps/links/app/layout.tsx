@@ -2,24 +2,24 @@ import type { Metadata, Viewport } from "next";
 import { site } from "@repo/config";
 import "./globals.css";
 
-const description = `${site.name}'s creator profile, platforms, and contact links.`;
+const description = `${site.name}'s Instagram portfolio, creator profile, platforms, and contact links.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.linksOrigin),
-  title: `${site.name} — Creator profile`,
+  title: `${site.name} — Instagram portfolio`,
   description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.linksOrigin,
-    title: `${site.name} — Creator profile`,
+    title: `${site.name} — Instagram portfolio`,
     description,
     siteName: site.brand,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} links` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Creator profile`,
+    title: `${site.name} — Instagram portfolio`,
     description,
     images: ["/opengraph-image"],
   },
