@@ -40,7 +40,7 @@ export function ProjectDetailPage() {
       />
       <Container className="grid grid-cols-1 gap-5 pb-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(16rem,0.75fr)]">
         <div>
-          <Card className="overflow-hidden p-0">
+          <Card padded={false} className="overflow-hidden">
             <ProjectArtwork project={project} context="detail" />
           </Card>
           <Card className="mt-5">

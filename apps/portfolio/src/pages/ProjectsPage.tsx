@@ -2,6 +2,7 @@ import { projects } from "../content/projects";
 import { ProjectCard } from "../components/cards/ProjectCard";
 import { PageHeader } from "../components/sections/PageHeader";
 import { Container } from "../components/ui/Container";
+import { Reveal } from "../components/ui/Reveal";
 
 export function ProjectsPage() {
   // Extract year from period for sorting
@@ -44,8 +45,10 @@ export function ProjectsPage() {
               Pinned Projects
             </h2>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {pinnedProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              {pinnedProjects.map((project, index) => (
+                <Reveal delay={0.06 * (index % 2)} key={project.slug}>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -64,8 +67,10 @@ export function ProjectsPage() {
               Currently Working
             </h2>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {currentlyWorkingProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              {currentlyWorkingProjects.map((project, index) => (
+                <Reveal delay={0.06 * (index % 2)} key={project.slug}>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -84,8 +89,10 @@ export function ProjectsPage() {
               Completed Projects
             </h2>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {completedProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              {completedProjects.map((project, index) => (
+                <Reveal delay={0.06 * (index % 2)} key={project.slug}>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           </section>

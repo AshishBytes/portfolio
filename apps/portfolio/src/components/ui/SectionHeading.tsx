@@ -2,6 +2,7 @@ import { cn } from "../../lib/cn";
 
 interface SectionHeadingProps {
   eyebrow?: string;
+  indexLabel?: string;
   title: string;
   description?: string;
   className?: string;
@@ -10,6 +11,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({
   eyebrow,
+  indexLabel,
   title,
   description,
   className,
@@ -17,7 +19,19 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      {(eyebrow || indexLabel) && (
+        <p className="eyebrow flex items-center gap-2.5">
+          {indexLabel && (
+            <span
+              aria-hidden="true"
+              className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] text-subtle"
+            >
+              [ {indexLabel} ]
+            </span>
+          )}
+          {eyebrow && <span>{eyebrow}</span>}
+        </p>
+      )}
       <h2
         className={cn(
           "display-heading mt-3 text-3xl leading-tight sm:text-4xl",

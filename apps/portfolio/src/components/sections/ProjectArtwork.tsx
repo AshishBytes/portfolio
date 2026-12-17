@@ -1,13 +1,46 @@
 import { FileSearch, Network } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Project } from "../../types/content";
+import GlareHover from "../reactbits/GlareHover/GlareHover";
 
-export function ProjectArtwork({ project, context = "card" }: { project: Project; context?: "card" | "detail" }) {
+export function ProjectArtwork({
+  project,
+  context = "card",
+}: {
+  project: Project;
+  context?: "card" | "detail";
+}) {
+  return (
+    <GlareHover
+      width="100%"
+      height="auto"
+      borderRadius="0px"
+      borderColor="transparent"
+      glareColor="#ffffff"
+      glareOpacity={0.22}
+      glareSize={36}
+      variant="sheen"
+      mode="hover"
+      rimGlint={false}
+      className="block w-full rounded-t-[inherit]"
+    >
+      <ProjectArtworkContent project={project} context={context} />
+    </GlareHover>
+  );
+}
+
+function ProjectArtworkContent({
+  project,
+  context = "card",
+}: {
+  project: Project;
+  context?: "card" | "detail";
+}) {
   if (project.image) {
     const imageElement = (
       <img
         alt={`${project.title} project preview`}
-        className="h-full w-full object-cover transition-transform duration-300 ease-out"
+        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
         height={480}
         loading="lazy"
         src={project.image}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { Link } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../../app/providers";
@@ -44,6 +45,12 @@ function ThemeButton() {
 function HeaderContents() {
   const [isOpen, setIsOpen] = useState(false);
   const closeMenu = () => setIsOpen(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <>
@@ -53,7 +60,7 @@ function HeaderContents() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur-xl">
+      <header className="ms-fade-down sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur-xl">
         <Container className="flex h-[4.5rem] items-center justify-between gap-4">
           <Link
             aria-label={`${profile.brand}, home`}
@@ -89,8 +96,11 @@ function HeaderContents() {
             >
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-emerald-600"
-              />
+                className="relative flex h-2 w-2 items-center justify-center"
+              >
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+              </span>
               <span>Available for work</span>
             </Link>
             <button
@@ -151,6 +161,11 @@ function HeaderContents() {
             </NavigationLink>
           </nav>
         </div>
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent/75"
+          style={{ scaleX }}
+        />
       </header>
     </>
   );

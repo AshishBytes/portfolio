@@ -12,7 +12,10 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, compact = false }: ProjectCardProps) {
   return (
-    <Card className="group overflow-hidden p-0 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+    <Card
+      padded={false}
+      className="group overflow-hidden transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg"
+    >
       <ProjectArtwork project={project} />
       <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
