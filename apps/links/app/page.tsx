@@ -1,165 +1,228 @@
-import { profiles, site } from "@repo/config";
+import { site } from "@repo/config";
+import {
+  enquiryMailto,
+  heroChips,
+  instagramProfile,
+  metrics,
+  orderedProfiles,
+  particulars,
+  reels,
+} from "./content";
+import { ArrowUpRight, ProfileIcon } from "./icons";
 
-const profileOrder = ["instagram", "youtube", "github", "x", "linkedin", "email"];
-const orderedProfiles = profileOrder
-  .map((id) => profiles.find((profile) => profile.id === id))
-  .filter((profile) => profile !== undefined);
+const firstName = site.name.split(" ")[0] ?? site.name;
 
-function ProfileIcon({ icon }: { icon: (typeof profiles)[number]["icon"] }) {
-  const common = {
-    "aria-hidden": true as const,
-    fill: "none",
-    height: 24,
-    stroke: "currentColor",
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    strokeWidth: 1.7,
-    viewBox: "0 0 24 24",
-    width: 24,
-  };
-
-  switch (icon) {
-    case "instagram":
-      return (
-        <svg {...common}>
-          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.7" cy="6.5" r=".8" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "youtube":
-      return (
-        <svg {...common}>
-          <rect x="2.5" y="5" width="19" height="14" rx="4" />
-          <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "github":
-      return (
-        <svg {...common}>
-          <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.7S17.6 1 15 3.6a13.4 13.4 0 0 0-7 0C5.4 1 4.2 1.2 4.2 1.2a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 8 18v4" transform="translate(1 0) scale(.92)" />
-        </svg>
-      );
-    case "x":
-      return (
-        <svg {...common}>
-          <path d="M4 4h4.5L20 20h-4.5L4 4Zm0 16 6.2-7.1M13.8 11.1 20 4" />
-        </svg>
-      );
-    case "linkedin":
-      return (
-        <svg {...common}>
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <path d="M7.5 10v7M7.5 7v.1M11.5 17v-7h3v1.2a2.5 2.5 0 0 1 5 0V17" />
-        </svg>
-      );
-    case "mail":
-      return (
-        <svg {...common}>
-          <rect x="3" y="5" width="18" height="14" rx="3" />
-          <path d="m4 7 8 6 8-6" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
-
-function ArrowIcon() {
+function SectionHeading({
+  number,
+  eyebrow,
+  title,
+  note,
+}: {
+  number: string;
+  eyebrow: string;
+  title: string;
+  note?: string;
+}) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
-      <path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <div className="section-heading">
+      <div>
+        <span className="section-number">{number}</span>
+        <span className="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+      </div>
+      {note ? <p>{note}</p> : null}
+    </div>
   );
 }
 
 export default function LinksPage() {
   return (
-    <main className="page-shell">
-      <div className="page-glow" aria-hidden="true" />
-      <div className="links-card">
-        <header className="masthead" aria-label="Ashish Singh links">
-          <span className="masthead-mark" aria-hidden="true">ash.</span>
-          <span className="masthead-rule" aria-hidden="true" />
-          <span className="masthead-label">Find me around</span>
-        </header>
+    <main className="site-shell">
+      <a className="skip-link" href="#top">
+        Skip to content
+      </a>
 
-        <section className="profile-section" aria-labelledby="profile-title">
-          <div className="profile-intro">
-            <div className="portrait-wrap">
-              <span className="portrait-orbit" aria-hidden="true" />
-              {/* The profile photo is shipped in this app's public directory. */}
-              <img className="portrait" src={site.photo} alt={`Portrait of ${site.name}`} width="112" height="112" />
-              <span className="portrait-status" aria-hidden="true" />
+      <header className="topbar">
+        <a className="wordmark" href={site.linksOrigin} aria-label={`${site.brand} home`}>
+          ash<span>BYTES</span>
+        </a>
+        <nav aria-label="On this page">
+          <a href="#particulars">Particulars</a>
+          <a href="#reels">Reels</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#enquiries">Enquiries</a>
+        </nav>
+        <a className="talk-button" href={enquiryMailto}>
+          Enquire <ArrowUpRight size={15} />
+        </a>
+      </header>
+
+      <div className="page-wrap" id="top">
+        <section className="hero" aria-labelledby="profile-title">
+          <div className="portrait-wrap">
+            <img className="portrait" src={site.photo} alt={`Portrait of ${site.name}`} />
+            <span className="portrait-index">
+              {site.brand} <span>—</span> 2026
+            </span>
+          </div>
+          <div className="hero-copy">
+            <div className="eyebrow hero-eyebrow">
+              <i /> CREATOR PROFILE — {site.brand.toUpperCase()}
             </div>
-            <div className="profile-copy">
-              <p className="profile-kicker">SOCIAL <span>·</span> CONTACT</p>
-              <h1 id="profile-title">{site.name}</h1>
-              <p className="profile-tagline">{site.tagline}</p>
+            <h1 id="profile-title">{site.name}</h1>
+            <div className="chips">
+              {heroChips.map((chip) => (
+                <a className="chip" href={chip.href} target="_blank" rel="noopener noreferrer" key={chip.id}>
+                  {chip.label} <ArrowUpRight size={12} />
+                </a>
+              ))}
+            </div>
+            <p className="bio">
+              A single place for the platforms, reels, and conversations
+              <br className="desktop-break" /> that make up {site.brand}.
+            </p>
+            <div className="hero-actions">
+              <a className="primary-button" href="#enquiries">
+                Enquire about {firstName} <ArrowUpRight size={16} />
+              </a>
             </div>
           </div>
-
-          <nav className="featured-links" aria-label="Featured links">
-            <a className="featured-tile featured-tile--portfolio" href={site.origin} target="_blank" rel="noopener noreferrer">
-              <span className="featured-icon" aria-hidden="true">↗</span>
-              <span className="featured-copy">
-                <span className="featured-eyebrow">Selected work</span>
-                <span className="featured-title">Portfolio</span>
-              </span>
-              <span className="featured-arrow"><ArrowIcon /></span>
-            </a>
-            {site.blogLive && (
-              <a className="featured-tile featured-tile--blog" href={`${site.origin}/blog`} target="_blank" rel="noopener noreferrer">
-                <span className="featured-icon featured-icon--blog" aria-hidden="true">Aa</span>
-                <span className="featured-copy">
-                  <span className="featured-eyebrow">Notes &amp; ideas</span>
-                  <span className="featured-title">Blog</span>
-                </span>
-                <span className="featured-arrow"><ArrowIcon /></span>
-              </a>
-            )}
-          </nav>
-
-          <nav className="social-links" aria-label="Social and contact links">
-            {orderedProfiles.map((profile, index) => (
-              <a
-                className="social-tile"
-                href={profile.url}
-                key={profile.id}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ "--item-index": index } as React.CSSProperties}
-              >
-                <span className={`social-icon social-icon--${profile.id}`}>
-                  <ProfileIcon icon={profile.icon} />
-                </span>
-                <span className="social-copy">
-                  <span className="social-name">{profile.label}</span>
-                  <span className="social-handle">{profile.handle}</span>
-                </span>
-                <span className="social-arrow"><ArrowIcon /></span>
-              </a>
-            ))}
-          </nav>
         </section>
 
-        <footer className="page-footer">
-          <span>
+        <section className="stats" aria-label="Signals">
+          {metrics.map((metric) => (
+            <div className="stat" key={metric.label}>
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+            </div>
+          ))}
+        </section>
+
+        <section className="content-section particulars" id="particulars">
+          <SectionHeading number="01" eyebrow="THE PARTICULARS" title="At a glance." />
+          <div className="details-grid">
+            {particulars.map((row) => (
+              <div className="detail" key={row.label}>
+                <span>{row.label}</span>
+                <strong>
+                  {row.href ? <a href={row.href}>{row.value}</a> : row.value}
+                </strong>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section reels-section" id="reels">
+          <SectionHeading
+            number="02"
+            eyebrow="INSTAGRAM PORTFOLIO"
+            title="The reel shelf."
+            note={reels.length > 0 ? `${reels.length} REELS  ·  CURATED POSTS` : "REELS WILL APPEAR HERE ONCE LINKS ARE ADDED"}
+          />
+          {reels.length > 0 ? (
+            <div className="reel-grid">
+              {reels.map((reel, index) => (
+                <a className="reel-card" href={reel.href} target="_blank" rel="noopener noreferrer" key={reel.id}>
+                  <div className="reel-image">
+                    {reel.image ? <img src={reel.image} alt={reel.title} /> : <span className="reel-placeholder">{reel.label}</span>}
+                    <span className="play-button"><ArrowUpRight size={16} /></span>
+                    <span className="campaign-number">0{index + 1}</span>
+                  </div>
+                  <div className="campaign-meta"><span>{reel.label}</span><span>{reel.date ?? "INSTAGRAM"}</span></div>
+                  <h3>{reel.title}</h3>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="reel-empty">
+              <span className="reel-empty-index">01</span>
+              <div>
+                <h3>Your reels go here.</h3>
+                <p>Add approved Instagram reel URLs to the local content model when they are ready.</p>
+              </div>
+              <a className="outline-button" href={instagramProfile.url} target="_blank" rel="noopener noreferrer">
+                Open Instagram <ArrowUpRight size={16} />
+              </a>
+            </div>
+          )}
+        </section>
+
+        <section className="content-section same-creator" id="platforms">
+          <SectionHeading number="03" eyebrow="SAME CREATOR" title="Also on other platforms." />
+          {orderedProfiles.map((profile) => (
             <a
-              href="https://github.com/AshishBytes"
+              className="creator-row"
+              href={profile.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "inherit", textDecoration: "none" }}
+              key={profile.id}
             >
-              AshishBytes
+              <div className="mini-avatar">
+                <ProfileIcon icon={profile.icon} />
+              </div>
+              <div>
+                <span>{profile.label.toUpperCase()}</span>
+                <strong>
+                  {site.name} <span className="muted">· on {profile.label}</span>
+                </strong>
+              </div>
+              <strong className="creator-followers">
+                {profile.handle} <small>HANDLE</small>
+              </strong>
+              <span className="row-arrow">
+                <ArrowUpRight size={18} />
+              </span>
             </a>
-          </span>
-          <span className="footer-dot" aria-hidden="true" />
-          <span>Links</span>
-          <span className="footer-dot" aria-hidden="true" />
-          <span style={{ fontSize: "0.8em", opacity: 0.7 }}>Updated {site.lastUpdated}</span>
-        </footer>
+          ))}
+        </section>
+
+        <section className="enquiry" id="enquiries">
+          <div className="enquiry-left">
+            <div className="eyebrow">
+              <span className="section-number">04</span> ENQUIRIES
+            </div>
+            <h2>
+              Book
+              <br />
+              <em>{firstName}.</em>
+            </h2>
+            <p>Opens your email app to {site.email}. There is no talent desk in front of this page.</p>
+            <a className="primary-button" href={enquiryMailto}>
+              Start an enquiry <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div className="manager-card">
+            <div className="manager-icon">
+              <ArrowUpRight size={18} />
+            </div>
+            <span className="eyebrow">DIRECT LINE</span>
+            <h3>
+              Write to
+              <br />
+              {site.name}.
+            </h3>
+            <p>One thread for collaborations, availability, and anything you want to build.</p>
+            <a href={`mailto:${site.email}`}>
+              {site.email} <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </section>
       </div>
+
+      <footer className="footer" id="footer">
+        <a className="wordmark" href={site.linksOrigin}>
+          ash<span>BYTES</span>
+        </a>
+        <p>
+          Instagram portfolio · reels and social links.
+          <br />
+          Find Ashish around the web.
+        </p>
+        <a href={enquiryMailto}>
+          LET&apos;S MAKE SOMETHING MOVE <ArrowUpRight size={14} />
+        </a>
+        <span>UPDATED {site.lastUpdated.toUpperCase()}</span>
+      </footer>
     </main>
   );
 }
