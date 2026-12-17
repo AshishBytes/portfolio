@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { motion } from "motion/react";
 import { ArrowUpRight, FlaskConical, FolderKanban, Network } from "lucide-react";
 import { Link } from "react-router-dom";
 import { favorite } from "../../../content/current-focus";
@@ -24,7 +25,10 @@ export function FocusExperimentsCard() {
     .slice(0, 2); // Limit to max 2 side projects to prevent card height growth
 
   return (
-    <Card className="flex h-full flex-col">
+    <Card
+      className="ms-fade-rise flex h-full flex-col"
+      style={{ "--ms-delay": "300ms", "--ms-dur": "0.8s" } as CSSProperties}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow">Focus &amp; experiments</p>
         <div
@@ -35,29 +39,49 @@ export function FocusExperimentsCard() {
           <button
             aria-controls="focus-panel"
             aria-selected={activeTab === "focus"}
-            className={`min-h-9 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${activeTab === "focus" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}
+            className={`relative min-h-9 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${activeTab === "focus" ? "text-ink" : "text-muted hover:text-ink"}`}
             id="focus-tab"
             onClick={() => setActiveTab("focus")}
             role="tab"
             type="button"
           >
-            Current focus
+            {activeTab === "focus" && (
+              <motion.span
+                aria-hidden="true"
+                layoutId="focus-tab-indicator"
+                className="absolute inset-0 rounded-full bg-surface shadow-sm"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10">Current focus</span>
           </button>
           <button
             aria-controls="focus-panel"
             aria-selected={activeTab === "experiments"}
-            className={`min-h-9 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${activeTab === "experiments" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}
+            className={`relative min-h-9 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${activeTab === "experiments" ? "text-ink" : "text-muted hover:text-ink"}`}
             id="experiments-tab"
             onClick={() => setActiveTab("experiments")}
             role="tab"
             type="button"
           >
-            Experiments
+            {activeTab === "experiments" && (
+              <motion.span
+                aria-hidden="true"
+                layoutId="focus-tab-indicator"
+                className="absolute inset-0 rounded-full bg-surface shadow-sm"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10">Experiments</span>
           </button>
         </div>
       </div>
 
-      <div
+      <motion.div
+        key={activeTab}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         aria-labelledby={activeTab === "focus" ? "focus-tab" : "experiments-tab"}
         className="mt-5 min-h-40 flex-1"
         id="focus-panel"
@@ -133,7 +157,7 @@ export function FocusExperimentsCard() {
             ))}
           </ul>
         )}
-      </div>
+      </motion.div>
 
       <div className="mt-6 border-t border-line pt-5">
         <div className="flex items-center justify-between gap-3">

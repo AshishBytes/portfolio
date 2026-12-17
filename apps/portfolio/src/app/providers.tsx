@@ -68,6 +68,10 @@ export function useTheme() {
   return value;
 }
 
+export function useOptionalTheme() {
+  return useContext(ThemeContext);
+}
+
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">

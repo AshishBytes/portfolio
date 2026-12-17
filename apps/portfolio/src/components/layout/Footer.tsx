@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { site } from "@repo/config";
 import { blogLive } from "../../content/articles";
+import Magnet from "../reactbits/Magnet/Magnet";
 import { Container } from "../ui/Container";
 
 const copyrightYear = new Date().getFullYear();
@@ -34,12 +35,19 @@ export function Footer() {
             >
               {site.email}
             </a>
-            <Link
-              className="mt-1 inline-flex w-fit min-h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-dark"
-              to="/contact"
-            >
-              Send a message <ArrowUpRight aria-hidden="true" size={14} />
-            </Link>
+            <Magnet padding={36} magnetStrength={5} maxOffset={5} scale={1.015}>
+              <Link
+                className="group mt-1 inline-flex min-h-10 w-fit items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-dark"
+                to="/contact"
+              >
+                Send a message{" "}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  size={14}
+                />
+              </Link>
+            </Magnet>
           </div>
 
           <div className="flex flex-wrap gap-x-4 gap-y-2 md:justify-end">

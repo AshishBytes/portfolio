@@ -5,6 +5,7 @@ import { profile } from "../content/profile";
 import { PageHeader } from "../components/sections/PageHeader";
 import { Card } from "../components/ui/Card";
 import { Container } from "../components/ui/Container";
+import { Reveal } from "../components/ui/Reveal";
 
 export function AboutPage() {
   return (
@@ -19,28 +20,30 @@ export function AboutPage() {
           aria-label="Areas of focus"
           className="grid grid-cols-1 gap-4 sm:grid-cols-2"
         >
-          {aboutHighlights.map((highlight) => (
-            <Card key={highlight.title}>
-              <h2 className="text-lg font-semibold tracking-tight">
-                {highlight.title}
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-muted">
-                {highlight.description}
-              </p>
-              <ul
-                className="mt-4 flex flex-wrap gap-2"
-                aria-label={`${highlight.title} topics`}
-              >
-                {highlight.skills.map((skill) => (
-                  <li
-                    className="rounded-full bg-surface-soft px-3 py-1 text-xs text-muted"
-                    key={skill}
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </Card>
+          {aboutHighlights.map((highlight, index) => (
+            <Reveal delay={0.06 * (index % 2)} key={highlight.title}>
+              <Card className="h-full">
+                <h2 className="text-lg font-semibold tracking-tight">
+                  {highlight.title}
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  {highlight.description}
+                </p>
+                <ul
+                  className="mt-4 flex flex-wrap gap-2"
+                  aria-label={`${highlight.title} topics`}
+                >
+                  {highlight.skills.map((skill) => (
+                    <li
+                      className="rounded-full bg-surface-soft px-3 py-1 text-xs text-muted"
+                      key={skill}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </Reveal>
           ))}
         </section>
         <aside className="space-y-4">

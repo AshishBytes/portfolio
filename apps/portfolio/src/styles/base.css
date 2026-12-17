@@ -156,8 +156,75 @@ html.dark ::view-transition-new(root) {
   z-index: 2147483646;
 }
 
+/* MotionSites Fail-safe Entrance Choreography */
+@keyframes msBlurRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ms-rise, 20px));
+    filter: blur(var(--ms-blur, 10px));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes msFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ms-rise, 16px));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes msFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ms-blur-rise {
+  animation: msBlurRise var(--ms-dur, 0.9s) cubic-bezier(0.16, 1, 0.3, 1)
+    var(--ms-delay, 0ms) both;
+}
+
+.ms-fade-rise {
+  animation: msFadeRise var(--ms-dur, 0.75s) cubic-bezier(0.16, 1, 0.3, 1)
+    var(--ms-delay, 0ms) both;
+}
+
+.ms-fade-down {
+  animation: msFadeDown var(--ms-dur, 0.6s) cubic-bezier(0.16, 1, 0.3, 1)
+    var(--ms-delay, 0ms) both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Disable animation if user prefers reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .ms-blur-rise,
+  .ms-fade-rise,
+  .ms-fade-down {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none !important;
