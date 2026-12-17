@@ -12,7 +12,8 @@ test("public pages load prerendered content and route metadata", async ({
     ["/experience", "Selected professional experience"],
     ["/projects", "Selected work and technical explorations"],
     ["/projects/reef-platform", "Reef Bot"],
-    ["/projects/ai-video-studio", "AI Video Studio"],
+    ["/projects/meldhop", "MeldHop"],
+    ["/projects/meldcut", "MeldCut"],
     ["/projects/streamsync-capture-studio", "StreamSync Capture Studio"],
     ["/projects/hackiitk-blockchain", "HackIITK Blockchain"],
     ["/projects/docqa-tutor", "DocQA Tutor"],
@@ -115,7 +116,8 @@ test("mobile layouts have no horizontal overflow", async ({ page }) => {
   for (const route of [
     "/",
     "/projects",
-    "/projects/ai-video-studio",
+    "/projects/meldhop",
+    "/projects/meldcut",
     "/projects/streamsync-capture-studio",
     "/contact",
   ]) {
@@ -131,7 +133,7 @@ test("mobile layouts have no horizontal overflow", async ({ page }) => {
   }
 });
 
-test("home and AI Video Studio fit target widths in both themes", async ({
+test("home and MeldCut fit target widths in both themes", async ({
   page,
 }) => {
   for (const theme of ["light", "dark"] as const) {
@@ -145,7 +147,8 @@ test("home and AI Video Studio fit target widths in both themes", async ({
       await page.setViewportSize({ width, height: 900 });
       for (const [route, heading] of [
         ["/", "Ashish Singh"],
-        ["/projects/ai-video-studio", "AI Video Studio"],
+        ["/projects/meldhop", "MeldHop"],
+        ["/projects/meldcut", "MeldCut"],
       ]) {
         await page.goto(route);
         await expect(
@@ -178,7 +181,8 @@ test("all public pages pass axe checks in light and dark themes", async ({
     ["/experience", "Selected professional experience"],
     ["/projects", "Selected work and technical explorations"],
     ["/projects/reef-platform", "Reef Bot"],
-    ["/projects/ai-video-studio", "AI Video Studio"],
+    ["/projects/meldhop", "MeldHop"],
+    ["/projects/meldcut", "MeldCut"],
     ["/projects/streamsync-capture-studio", "StreamSync Capture Studio"],
     ["/projects/hackiitk-blockchain", "HackIITK Blockchain"],
     ["/projects/docqa-tutor", "DocQA Tutor"],
@@ -247,7 +251,8 @@ test("internal links resolve to built routes and local assets", async ({
     "/experience",
     "/projects",
     "/projects/reef-platform",
-    "/projects/ai-video-studio",
+    "/projects/meldhop",
+    "/projects/meldcut",
     "/projects/streamsync-capture-studio",
     "/projects/hackiitk-blockchain",
     "/projects/docqa-tutor",

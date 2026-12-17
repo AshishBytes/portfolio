@@ -6,6 +6,7 @@
  */
 export const site = {
   name: "Ashish Singh",
+  meldProducts: ["MeldHop", "MeldCut"],
   brand: "Ashish Bytes",
   tagline: "Software engineer · systems & backend",
   /**
@@ -23,7 +24,7 @@ export const site = {
   blogLive: false,
   discordBotVerified: true,
   /** Last content update date for professional information */
-  lastUpdated: "23 November 2026",
+  lastUpdated: "17 December 2026",
   /** Headline metrics shared by the portfolio and links pages. */
   metrics: {
     yearsBuilding: "4+",

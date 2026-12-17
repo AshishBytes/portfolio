@@ -58,15 +58,11 @@ describe("portfolio routes and interactions", () => {
     expect(
       screen.getAllByRole("link", { name: /read paper/i })[0],
     ).toHaveAttribute("href", "https://doi.org/10.46338/ijetae0224_04");
-    expect(
-      screen.getAllByRole("link", { name: /view.*case study/i })[0],
-    ).toHaveAttribute("href", "/projects/reef-platform");
-    expect(
-      screen.getByRole("heading", { name: "AI Video Studio" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "StreamSync Capture Studio" }),
-    ).toBeInTheDocument();
+    const family = screen.getByRole("region", { name: "Meld by AshishBytes" });
+    for (const name of ["MeldHop", "MeldCut"]) {
+      expect(within(family).getByRole("heading", { name }).closest("a")).toHaveAttribute("href", "/projects/" + name.toLowerCase());
+    }
+    expect(document.querySelector('a[href="/projects/reef-platform"]')).toBeInTheDocument();
   });
 
   it("switches the about card between focus and experiments", async () => {
@@ -89,14 +85,12 @@ describe("portfolio routes and interactions", () => {
       name: "Active experiments",
     });
     expect(
-      within(activeExperiments).getByText("AI Video Studio"),
+      within(activeExperiments).getByText("MeldCut"),
     ).toBeInTheDocument();
     expect(
       within(activeExperiments).getByText("StreamSync Capture Studio"),
     ).toBeInTheDocument();
-    expect(
-      within(activeExperiments).getByText("DocQA Tutor"),
-    ).toBeInTheDocument();
+    expect(within(activeExperiments).getByText("MeldCut").closest("a")).toHaveAttribute("href", "/projects/meldcut");
     expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute(
       "href",
       "/projects",
@@ -129,11 +123,12 @@ describe("portfolio routes and interactions", () => {
     expect(
       screen.getByRole("link", { name: "Send a message" }),
     ).toHaveAttribute("href", "/contact");
-    expect(
-      screen.getByText((_content, element) => {
-        return element?.textContent?.match(/\(c\) \d{4} Ashish Singh/) !== null;
-      }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(/© \d{4} Ashish Singh/);
+  });
+
+  it("preserves the old video studio address", async () => {
+    renderRoute("/projects/ai-video-studio");
+    expect(await screen.findByRole("heading", { name: "MeldCut" })).toBeInTheDocument();
   });
 
   it("opens mobile navigation and follows a route link", async () => {
