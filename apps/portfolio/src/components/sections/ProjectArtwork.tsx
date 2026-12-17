@@ -40,11 +40,11 @@ function ProjectArtworkContent({
     const imageElement = (
       <img
         alt={`${project.title} project preview`}
-        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-        height={480}
+        className="aspect-[1200/630] h-auto w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+        height={630}
         loading="lazy"
         src={project.image}
-        width={720}
+        width={1200}
       />
     );
 
@@ -55,10 +55,10 @@ function ProjectArtworkContent({
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative block overflow-hidden rounded-t-[inherit]"
+          className="group relative block w-full overflow-hidden rounded-t-[inherit]"
           aria-label={`View ${project.title} source code on GitHub`}
         >
-          <div className="relative overflow-hidden rounded-t-[inherit]">
+          <div className="relative w-full overflow-hidden rounded-t-[inherit]">
             {imageElement}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-2 py-6 text-white transition-transform duration-300 group-hover:translate-y-0">
@@ -94,10 +94,10 @@ function ProjectArtworkContent({
     return (
       <Link
         to={`/projects/${project.slug}`}
-        className="group relative block overflow-hidden rounded-t-[inherit]"
+        className="group relative block w-full overflow-hidden rounded-t-[inherit]"
         aria-label={`View ${project.title} project details`}
       >
-        <div className="relative overflow-hidden rounded-t-[inherit]">
+        <div className="relative w-full overflow-hidden rounded-t-[inherit]">
           {imageElement}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <div className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-2 py-6 text-white transition-transform duration-300 group-hover:translate-y-0">

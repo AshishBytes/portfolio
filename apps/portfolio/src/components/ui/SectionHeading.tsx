@@ -4,6 +4,7 @@ interface SectionHeadingProps {
   eyebrow?: string;
   indexLabel?: string;
   title: string;
+  titleId?: string;
   description?: string;
   className?: string;
   titleClassName?: string;
@@ -13,6 +14,7 @@ export function SectionHeading({
   eyebrow,
   indexLabel,
   title,
+  titleId,
   description,
   className,
   titleClassName,
@@ -33,6 +35,7 @@ export function SectionHeading({
         </p>
       )}
       <h2
+        id={titleId}
         className={cn(
           "display-heading mt-3 text-3xl leading-tight sm:text-4xl",
           titleClassName,

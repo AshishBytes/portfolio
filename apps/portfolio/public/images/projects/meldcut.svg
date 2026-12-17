@@ -1,6 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360">
-<rect width="720" height="360" fill="#121524"/>
-<defs><radialGradient id="a"><stop stop-color="#be9aff" stop-opacity=".32"/><stop offset="1" stop-color="#be9aff" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="360" cy="190" rx="360" ry="255" fill="url(#a)"/>
-<path d="M152 116h408v133H152z M191 116v133 M521 116v133 M329 149l57 34-57 34z M439 81v205" fill="#171b31" stroke="#be9aff" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/>
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17112E"/>
+      <stop offset="55%" stop-color="#4C1D95"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.16)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.05)"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base & Subtle Engineering Grid -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="1040" cy="120" r="220" fill="#8B5CF6" opacity="0.25"/>
+  <circle cx="180" cy="540" r="180" fill="#BE9AFF" opacity="0.12"/>
+
+  <!-- Left Icon Card: Vertical 9:16 Video Frame + Cut Playhead -->
+  <g transform="translate(120, 195)">
+    <rect width="220" height="220" rx="44" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+    <!-- Vertical 9:16 Frame -->
+    <rect x="74" y="34" width="72" height="114" rx="14" fill="rgba(15,10,30,0.6)" stroke="white" stroke-width="5"/>
+    <!-- Play Triangle -->
+    <polygon points="103,77 103,105 125,91" fill="#E9D5FF"/>
+    <!-- Cut Playhead -->
+    <line x1="110" y1="154" x2="110" y2="194" stroke="#BE9AFF" stroke-width="4" stroke-linecap="round"/>
+    <!-- Timeline & Audio Tracks -->
+    <rect x="44" y="164" width="84" height="10" rx="5" fill="#BE9AFF"/>
+    <rect x="134" y="164" width="42" height="10" rx="5" fill="rgba(255,255,255,0.4)"/>
+    <rect x="58" y="182" width="104" height="8" rx="4" fill="rgba(255,255,255,0.28)"/>
+  </g>
+
+  <!-- Right Main Content -->
+  <g transform="translate(390, 215)">
+    <!-- Category Eyebrow -->
+    <text x="0" y="-32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#DDD6FE" letter-spacing="2">
+      VIDEO PRODUCTION · CLI &amp; LOCAL STUDIO
+    </text>
+
+    <!-- Title -->
+    <text x="0" y="32" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="72" font-weight="800" fill="white" letter-spacing="-1.5">
+      MeldCut
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="80" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="500" fill="rgba(255,255,255,0.85)">
+      Captioned Short-Form Video Pipeline &amp; Browser Studio
+    </text>
+
+    <!-- Metric Badges -->
+    <g transform="translate(0, 122)">
+      <!-- Badge 1 -->
+      <rect x="0" y="0" width="165" height="48" rx="24" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+      <text x="82.5" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="white" text-anchor="middle">
+        CLI + Web
+      </text>
+
+      <!-- Badge 2 -->
+      <rect x="181" y="0" width="175" height="48" rx="24" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+      <text x="268.5" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="white" text-anchor="middle">
+        Python 3.11+
+      </text>
+
+      <!-- Badge 3 -->
+      <rect x="372" y="0" width="235" height="48" rx="24" fill="rgba(190, 154, 255, 0.22)" stroke="rgba(216, 180, 254, 0.45)" stroke-width="1"/>
+      <text x="489.5" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#F3E8FF" text-anchor="middle">
+        FFmpeg + Remotion
+      </text>
+    </g>
+
+    <!-- Tech Stack Footer -->
+    <text x="0" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="rgba(255,255,255,0.75)">
+      Python  •  FastAPI  •  React  •  Node.js  •  FFmpeg  •  Remotion
+    </text>
+  </g>
 </svg>

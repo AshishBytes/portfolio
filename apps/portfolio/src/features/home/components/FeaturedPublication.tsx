@@ -72,7 +72,7 @@ export function FeaturedPublication() {
       <Reveal>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            indexLabel="03"
+            indexLabel="04"
             eyebrow="Publications"
             title="Research & academic work"
             description="Published papers on mobile security and machine learning applications."
