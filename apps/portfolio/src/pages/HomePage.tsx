@@ -32,6 +32,9 @@ export function HomePage() {
         <FeaturedExperience />
         <section aria-labelledby="meld-heading" id="meld" className="mb-10">
           <h2 id="meld-heading" className="mb-4 text-2xl font-semibold">Meld by AshishBytes</h2>
+          <p className="mb-5 text-sm text-muted">
+            <a className="underline" href="https://github.com/AshishBytes/Meld">Product catalogue and roadmap ↗</a>
+          </p>
           <div className="grid gap-5 sm:grid-cols-2">
             {projects.filter(({ slug }) => ["meldhop", "meldcut"].includes(slug)).map((product) => (
               <article key={product.slug} className="surface-card overflow-hidden">
