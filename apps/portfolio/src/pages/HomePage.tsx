@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { projects } from "../content/projects";
 import { ArticlesSection } from "../features/home/components/ArticlesSection";
 import { BioCard } from "../features/home/components/BioCard";
 import { ContributorsStrip } from "../features/home/components/ContributorsStrip";
@@ -28,6 +30,25 @@ export function HomePage() {
           </div>
         </section>
         <FeaturedExperience />
+        <section aria-labelledby="meld-heading" id="meld" className="mb-10">
+          <h2 id="meld-heading" className="mb-4 text-2xl font-semibold">Meld by AshishBytes</h2>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {projects.filter(({ slug }) => ["meldhop", "meldcut"].includes(slug)).map((product) => (
+              <article key={product.slug} className="surface-card overflow-hidden">
+                <Link className="block hover:text-accent" to={"/projects/" + product.slug}>
+                  <img src={product.image} alt="" loading="lazy" width="720" height="360" className="w-full" />
+                  <div className="p-5">
+                    <h3 className="text-xl font-semibold">{product.title}</h3>
+                    <p className="mt-2 text-sm text-muted">{product.subtitle}</p>
+                  </div>
+                </Link>
+                <a className="mx-5 mb-5 inline-block text-sm underline" href={product.githubUrl + "/releases"}>
+                  {product.title} release history ↗
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
         <SelectedWorks />
         <ContributorsStrip />
         <FeaturedPublication />

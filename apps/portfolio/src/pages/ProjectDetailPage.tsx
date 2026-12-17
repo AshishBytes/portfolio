@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Navigate, Link, useParams } from "react-router-dom";
 import { projectBySlug } from "../content/projects";
 import { Badge } from "../components/ui/Badge";
 import { Card } from "../components/ui/Card";
@@ -10,6 +10,7 @@ import { ProjectArtwork } from "../components/sections/ProjectArtwork";
 export function ProjectDetailPage() {
   const { slug } = useParams();
   const project = slug ? projectBySlug.get(slug) : undefined;
+  if (slug === "ai-video-studio") return <Navigate replace to="/projects/meldcut" />;
   if (!project) {
     return (
       <>

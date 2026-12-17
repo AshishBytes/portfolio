@@ -23,11 +23,12 @@ describe("portfolio content integrity", () => {
 
   it("contains the available record counts without duplicate identifiers or slugs", () => {
     expect(experience).toHaveLength(3);
-    expect(projects).toHaveLength(8);
+    expect(projects).toHaveLength(9);
     expect(projects.map((project) => project.slug)).toEqual([
       "reef-platform",
       "happy-bot",
-      "ai-video-studio",
+      "meldhop",
+      "meldcut",
       "streamsync-capture-studio",
       "hackiitk-blockchain",
       "docqa-tutor",
@@ -83,7 +84,7 @@ describe("portfolio content integrity", () => {
   it("keeps project metrics and the approved featured set", () => {
     const reef = projects.find((project) => project.slug === "reef-platform");
     const aiVideo = projects.find(
-      (project) => project.slug === "ai-video-studio",
+      (project) => project.slug === "meldcut",
     );
     const streamSync = projects.find(
       (project) => project.slug === "streamsync-capture-studio",

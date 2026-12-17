@@ -191,7 +191,7 @@ function ProjectArtworkContent({
     );
   }
 
-  if (project.slug === "ai-video-studio") {
+  if (project.slug === "meldcut") {
     return (
       <div
         aria-hidden="true"

@@ -21,7 +21,8 @@ const routes = [
   "/experience",
   "/projects",
   "/projects/reef-platform",
-  "/projects/ai-video-studio",
+  "/projects/meldhop",
+  "/projects/meldcut",
   "/projects/streamsync-capture-studio",
   "/projects/hackiitk-blockchain",
   "/projects/docqa-tutor",
@@ -126,3 +127,7 @@ const robots = [
 ].join("\n");
 await writeFile(join(distRoot, "robots.txt"), robots, "utf8");
 console.log(`Prerendered ${routes.length} public routes and a 404 document.`);
+
+const legacy = join(distRoot, "projects", "ai-video-studio");
+await mkdir(legacy, { recursive: true });
+await writeFile(join(legacy, "index.html"), '<!doctype html><meta charset="utf-8"><title>MeldCut</title><meta http-equiv="refresh" content="0;url=/projects/meldcut"><a href="/projects/meldcut">Continue to MeldCut</a>');

@@ -149,6 +149,13 @@ export default function LinksPage() {
 
         <section className="content-section same-creator" id="platforms">
           <SectionHeading number="03" eyebrow="SAME CREATOR" title="Also on other platforms." />
+          {site.meldProducts.map((name) => (
+            <a className="creator-row" key={name} href={"https://github.com/AshishBytes/" + name}>
+              <div className="mini-avatar" aria-hidden="true">M</div>
+              <div><span>MELD BY ASHISHBYTES</span><strong>{name}</strong></div>
+              <strong className="creator-followers">GitHub ↗</strong>
+            </a>
+          ))}
           {orderedProfiles.map((profile) => (
             <a
               className="creator-row"

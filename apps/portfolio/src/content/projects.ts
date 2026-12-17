@@ -89,10 +89,28 @@ export const projects: Project[] = projectSchema.array().parse([
     "githubUrl": "https://github.com/AshishBytes/HAPPY-bot"
   },
   {
-    slug: "ai-video-studio",
-    title: "AI Video Studio",
+    slug: "meldhop",
+    title: "MeldHop",
+    subtitle: "Local file sharing between Android and Windows",
+    description: "I built MeldHop to move files, screenshots and links between my phone and PC without messaging myself. The devices pair once and reconnect over a hotspot or local Wi-Fi, even without internet access.",
+    period: "2026",
+    category: "Cross-device software",
+    technologies: ["Rust", "Kotlin", "QUIC", "rustls", "SQLite", "JNI"],
+    achievements: [
+      "Connected a Kotlin Android app and a Windows desktop client through a shared Rust core.",
+      "Combined local discovery with mutual TLS so paired devices can reconnect without a cloud account.",
+      "Verified file transfers in both directions over a phone hotspot by comparing file hashes."
+    ],
+    image: "/images/projects/meldhop.svg",
+    githubUrl: "https://github.com/AshishBytes/MeldHop",
+    featured: false,
+    pinned: true,
+  },
+  {
+    slug: "meldcut",
+    title: "MeldCut",
     subtitle: "Python CLI + React/FastAPI Short-Form Video Workspace",
-    description: "A CLI-first Python workspace and local React/FastAPI browser studio for producing vertical short-form videos—managing versioned scripts, VoiceStudio narration, scene plans, PyCaps captions, timeline cuts/fades, and FFmpeg + Remotion rendering under a deterministic project manifest.",
+    description: "MeldCut turns recordings and scripts into captioned short videos. Its Python CLI and local React editor share a project manifest so creators can revise narration, timing and cuts before rendering with FFmpeg or Remotion.",
     period: "2026",
     category: "Video Production Tools",
     technologies: [
@@ -113,12 +131,12 @@ export const projects: Project[] = projectSchema.array().parse([
       { value: "FFmpeg + Remotion", "label": "Render Pipeline" },
       { value: "Python 3.11+", "label": "Core Engine" }
     ],
-    image: "/images/projects/ai-video-studio.svg",
+    image: "/images/projects/meldcut.svg",
     featured: false,
     experiment: true,
     pinned: false,
     liveUrl: undefined,
-    githubUrl: "https://github.com/AshishBytes/ai-video-studio"
+    githubUrl: "https://github.com/AshishBytes/MeldCut"
   },
   {
     slug: "streamsync-capture-studio",
@@ -150,7 +168,7 @@ export const projects: Project[] = projectSchema.array().parse([
     experiment: true,
     pinned: false,
     liveUrl: undefined,
-    githubUrl: "https://github.com/AshishBytes/streamsync-recorder"
+    // The original recorder repository is no longer publicly accessible.
   },
   {
     slug: "hackiitk-blockchain",

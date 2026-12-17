@@ -15,7 +15,8 @@ const routes = [
   ["/experience", "Selected professional experience"],
   ["/projects", "Selected work and technical explorations"],
   ["/projects/reef-platform", "Reef Bot"],
-  ["/projects/ai-video-studio", "AI Video Studio"],
+  ["/projects/meldhop", "MeldHop"],
+  ["/projects/meldcut", "MeldCut"],
   ["/projects/streamsync-capture-studio", "StreamSync Capture Studio"],
   ["/projects/hackiitk-blockchain", "Gasless Forwarder (HackIITK)"],
   ["/projects/docqa-tutor", "DocQA Tutor"],
@@ -114,7 +115,8 @@ if (blogLive) {
 }
 for (const slug of [
   "reef-platform",
-  "ai-video-studio",
+  "meldhop",
+  "meldcut",
   "streamsync-capture-studio",
   "hackiitk-blockchain",
   "docqa-tutor",
