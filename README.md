@@ -1,13 +1,19 @@
-# AshishBytes Monorepo
+# Ashish Singh · Portfolio and links
 
-Source for Ashish Singh's sites. One repo, several independent apps that share only data.
+[**View portfolio**](https://ashishbytes.vercel.app) · [**Open links page**](https://ashishlinks.vercel.app) · [GitHub profile](https://github.com/AshishBytes)
 
-| App | Path | Stack | Purpose | Target address |
-|---|---|---|---|---|
-| Portfolio | `apps/portfolio` | Vite, React 19, React Router v7, Tailwind v4 | Recruiter-facing portfolio | `https://ashishbytes.vercel.app` (custom domain planned) |
-| Links | `apps/links` | Next.js, Tailwind v4 | Follower-facing link-in-bio page | `https://ashishlinks.vercel.app` (custom domain planned) |
-| Main (legacy) | `apps/main` | Next.js 16, shadcn/ui | Earlier dark design. **Frozen: do not edit.** | Not deployed |
-| Shared config | `packages/config` | Plain TypeScript | Profile links, site info, metrics. Data only | n/a |
+The portfolio documents my engineering work, including [MeldHop](https://github.com/AshishBytes/MeldHop) and [MeldCut](https://github.com/AshishBytes/MeldCut). The links page gives visitors a shorter route to my projects and social profiles.
+
+## Find your starting point
+
+| Goal | Where to start |
+| --- | --- |
+| Explore the site | [Portfolio app](apps/portfolio/) · React 19, Vite and Tailwind CSS |
+| Update a project or role | [Project entries](apps/portfolio/src/content/projects.ts) · [Experience](apps/portfolio/src/content/experience.ts) |
+| Work on the links page | [Links app](apps/links/) · Next.js and Tailwind CSS |
+| Change shared identity or site settings | [TypeScript config](packages/config/src/site.ts) |
+| Run locally | [Requirements](#1-requirements) → [Setup](#2-first-time-setup) → [Development](#3-running-the-apps-in-development) |
+| Prepare a pull request | [Checks](#4-checks-before-you-commit) · [Git workflow](#8-git-workflow) · [Deployment](#9-deployment) |
 
 ## Design rules
 
