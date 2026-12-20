@@ -1,42 +1,18 @@
-# Keeping the portfolio resume in sync
+# Portfolio and application resumes
 
-The editable resume source is [`Ashish_Singh_Resume.corrected.tex`](./Ashish_Singh_Resume.corrected.tex).
-The portfolio serves the compiled PDF from
-[`apps/portfolio/public/documents/Ashish_Singh_Resume.pdf`](../../apps/portfolio/public/documents/Ashish_Singh_Resume.pdf),
-through the existing `/documents/Ashish_Singh_Resume.pdf` profile link.
+Edit the four Ashish_Singh role files here. The shared layout, project descriptions and credentials live in `resume-common.tex`. The original corrected source is retained for reference and excluded from builds.
 
-## Update workflow
+| Source suffix | Intended use | Pages |
+| --- | --- | --- |
+| Backend | Python, API development and SDE roles | 1 |
+| FullStack | React and API development | 1 |
+| Systems | Rust, networking and local applications | 1 |
+| Master | Extended project and publication history | 2 |
 
-1. Edit and save the `.tex` source in the LaTeX editor.
-2. Make sure [Tectonic](https://tectonic-typesetting.github.io/) is installed.
-   On Windows, if it is not already on PATH, install it into a per-user folder
-   from PowerShell:
+Run `pnpm resume:sync` from the repository root with Tectonic installed. Set `TECTONIC_PATH` to the executable if required. For a local TeX Live installation with Latin Modern Sans, set `RESUME_ENGINE` to `xelatex` before running the command.
 
-   ```powershell
-   $installDir = Join-Path $env:LOCALAPPDATA 'Programs\Tectonic'
-   New-Item -ItemType Directory -Force $installDir | Out-Null
-   Push-Location $installDir
-   [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
-   iex ((New-Object System.Net.WebClient).DownloadString('https://drop-ps1.fullyjustified.net'))
-   Pop-Location
-   ```
+The script builds all four files in a temporary folder before copying PDFs to `apps/portfolio/public/documents/`. It also copies the backend PDF to `Ashish_Singh_Resume.pdf` so the portfolio link stays stable. The site build does not need a TeX installation.
 
-   The sync script detects `tectonic.exe` in that folder. You can also set
-   `TECTONIC_PATH` to the full path of an existing executable.
-3. From the repository root, run:
+Keep phone numbers out of Git. For a private copy, compile a separate local wrapper outside the repository that defines `\PrivatePhone` before loading a role file. Run the compiler from this directory with a private output directory.
 
-   ```sh
-   pnpm resume:sync
-   ```
-
-   This compiles the source and replaces the portfolio PDF only when the
-   compilation succeeds.
-4. Check the updated PDF in the editor or open
-   `apps/portfolio/public/documents/Ashish_Singh_Resume.pdf`. If Poppler is
-   installed, `pdfinfo` can confirm the page count and metadata.
-5. Review both the `.tex` source and generated `.pdf` in `git diff`, then
-   include both in the same commit.
-
-The portfolio's regular build does not compile LaTeX; Vercel does not need a
-Tectonic installation. Run `pnpm resume:sync` locally whenever the source
-changes, before deploying the portfolio.
+Check page counts with pdfinfo and reading order with pdftotext. Review project links and contact details before committing the sources and public PDFs together.
