@@ -287,25 +287,27 @@ export function ContactPage() {
         <aside className="space-y-4">
           <Card>
             <p className="eyebrow">Direct contact</p>
-            <a
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:text-accent"
-              href={`mailto:${profile.email}`}
-            >
-              <Mail aria-hidden="true" size={16} />
-              {profile.email}
-            </a>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted">
-              <MapPin aria-hidden="true" size={15} />
-              {profile.location}
-            </p>
+            <div className="mt-4 flex flex-col items-start gap-3">
+              <a
+                className="inline-flex min-w-0 max-w-full items-center gap-2 break-all text-sm font-semibold text-ink transition-colors hover:text-accent"
+                href={`mailto:${profile.email}`}
+              >
+                <Mail aria-hidden="true" className="shrink-0" size={16} />
+                <span>{profile.email}</span>
+              </a>
+              <p className="inline-flex items-center gap-2 text-sm text-muted">
+                <MapPin aria-hidden="true" className="shrink-0" size={15} />
+                <span>{profile.location}</span>
+              </p>
+            </div>
           </Card>
-          <Card>
-            <p className="text-sm leading-6 text-muted">
-              {siteConfig.contactEndpoint
-                ? "Messages are sent through the configured contact service."
-                : "No contact service is configured. Use the email link to start a message in your email app."}
-            </p>
-          </Card>
+          {siteConfig.contactEndpoint && (
+            <Card>
+              <p className="text-sm leading-6 text-muted">
+                Messages are sent through the configured contact service.
+              </p>
+            </Card>
+          )}
         </aside>
       </Container>
     </>

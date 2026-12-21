@@ -18,15 +18,15 @@ export function Reveal({
   children,
   delay = 0,
   className,
-  y = 20,
+  y = 14,
 }: RevealProps) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.65, delay, ease: EXPO_EASE }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.42, delay: Math.min(delay, 0.12), ease: EXPO_EASE }}
     >
       {children}
     </motion.div>

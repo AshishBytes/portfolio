@@ -68,16 +68,18 @@ export function AboutPage() {
           </Card>
           <Card>
             <p className="eyebrow">Based in</p>
-            <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted">
-              <MapPin aria-hidden="true" size={15} />
-              {profile.location}
-            </p>
-            <Link
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold hover:text-accent"
-              to="/experience"
-            >
-              Explore experience <ArrowUpRight aria-hidden="true" size={15} />
-            </Link>
+            <div className="mt-3 flex flex-col items-start gap-4">
+              <p className="inline-flex items-center gap-2 text-sm text-muted">
+                <MapPin aria-hidden="true" size={15} />
+                {profile.location}
+              </p>
+              <Link
+                className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
+                to="/experience"
+              >
+                Explore experience <ArrowUpRight aria-hidden="true" size={15} />
+              </Link>
+            </div>
           </Card>
         </aside>
       </Container>

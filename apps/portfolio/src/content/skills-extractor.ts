@@ -1,24 +1,29 @@
 import { projects } from "./projects";
 import { experience } from "./experience";
 
+const TECHNOLOGY_ALIASES: Record<string, string> = {
+  Express: "Express.js",
+};
+
 /**
  * Extracts unique technologies from all projects and experience entries.
  * This ensures the about page skills are always in sync with actual work.
  */
 export function extractTechnologies(): string[] {
   const allTechnologies = new Set<string>();
+  const normalize = (tech: string) => TECHNOLOGY_ALIASES[tech] ?? tech;
 
   // Extract from projects
   for (const project of projects) {
     for (const tech of project.technologies) {
-      allTechnologies.add(tech);
+      allTechnologies.add(normalize(tech));
     }
   }
 
   // Extract from experience
   for (const exp of experience) {
     for (const tech of exp.technologies) {
-      allTechnologies.add(tech);
+      allTechnologies.add(normalize(tech));
     }
   }
 

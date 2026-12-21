@@ -89,10 +89,10 @@ export function HeroHeader() {
             trigger="load"
             animateBy="words"
             direction="bottom"
-            delay={26}
-            stepDuration={0.32}
-            blur={6}
-            distance={14}
+            delay={12}
+            stepDuration={0.2}
+            blur={3}
+            distance={8}
             className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8"
           />
           <ul
