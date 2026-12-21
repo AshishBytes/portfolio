@@ -17,7 +17,7 @@ test("public pages load prerendered content and route metadata", async ({
     ["/projects/meldhop", "MeldHop"],
     ["/projects/meldcut", "MeldCut"],
     ["/projects/streamsync-capture-studio", "StreamSync Capture Studio"],
-    ["/projects/hackiitk-blockchain", "HackIITK Blockchain"],
+    ["/projects/hackiitk-blockchain", "Gasless Forwarder (HackIITK)"],
     ["/projects/docqa-tutor", "DocQA Tutor"],
     ["/projects/tripledger", "TripLedger"],
     ["/projects/travelquest", "TravelQuest"],
@@ -45,7 +45,9 @@ test("public pages load prerendered content and route metadata", async ({
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /social-preview\.png$/,
+      path.startsWith("/projects/")
+        ? /\/images\/projects\/.+\.svg$|social-preview\.png$/
+        : /social-preview\.png$/,
     );
     await expect(page.locator("#portfolio-structured-data")).toBeAttached();
   }
@@ -212,7 +214,7 @@ test("all public pages pass axe checks in light and dark themes", async ({
     ["/projects/meldhop", "MeldHop"],
     ["/projects/meldcut", "MeldCut"],
     ["/projects/streamsync-capture-studio", "StreamSync Capture Studio"],
-    ["/projects/hackiitk-blockchain", "HackIITK Blockchain"],
+    ["/projects/hackiitk-blockchain", "Gasless Forwarder (HackIITK)"],
     ["/projects/docqa-tutor", "DocQA Tutor"],
     ["/projects/tripledger", "TripLedger"],
     ["/projects/travelquest", "TravelQuest"],
