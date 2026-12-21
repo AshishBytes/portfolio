@@ -1,0 +1,52 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{fontspec}
+\setsansfont{Latin Modern Sans}[Ligatures=NoCommon]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{162D43}
+\definecolor{accent}{HTML}{006662}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.3em,topsep=2pt,itemsep=1pt,parsep=0pt,label=\textbullet}
+\raggedright
+\newcommand{\heading}[1]{\par\vspace{9pt}{\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule}\vspace{4pt}}
+\newcommand{\identity}[1]{\hypersetup{pdftitle={Ashish Singh - #1},pdfauthor={Ashish Singh}}
+\begin{document}
+\color{ink}
+{\fontsize{26}{29}\selectfont\bfseries Ashish Singh}\hfill{\large\bfseries\color{accent}#1}\par
+\vspace{4pt}
+Gwalior, India \enspace|\enspace \href{mailto:official.ashishbytes@gmail.com}{official.ashishbytes@gmail.com}\ifdefined\PrivatePhone\enspace|\enspace\PrivatePhone\fi\par
+\href{https://github.com/AshishBytes}{github.com/AshishBytes} \enspace|\enspace
+\href{https://linkedin.com/in/ashishbytes}{linkedin.com/in/ashishbytes} \enspace|\enspace
+\href{https://ashishbytes.vercel.app}{ashishbytes.vercel.app}\par\vspace{8pt}}
+\newcommand{\skill}[2]{\textbf{#1}\quad #2\par}
+\newcommand{\education}{\heading{Education}
+\textbf{B.Tech. in Computer Science and Engineering}\hfill 2022--2026\par
+Amity University Madhya Pradesh, Gwalior\par}
+\newcommand{\project}[3]{\par\addvspace{6pt}\textbf{#1}\hfill{\small #2}\par
+\begin{itemize}#3\end{itemize}}
+\newcommand{\repo}[2]{\href{https://github.com/AshishBytes/#1}{\color{accent}#2}}
+\newcommand{\hop}{\project{\repo{MeldHop}{MeldHop} --- Android and Windows file sharing}{Rust, Kotlin, SQLite}{
+\item Built a Rust core and connected it to Android through JNI so a phone and PC can exchange files, links and clipboard text over local Wi-Fi or a hotspot.
+\item Used mDNS for device discovery and mutual TLS to authenticate peers over QUIC. Verified file integrity in both directions over a phone hotspot.}}
+\newcommand{\reef}{\project{\repo{Reef-Bot}{Reef} --- Discord moderation bot}{Node.js, Discord.js, MongoDB}{
+\item Co-led development of a Discord-verified bot that handled moderation commands, filtered spam and managed voice channels.
+\item Used MongoDB for persistent storage and cached repeated lookups so command handlers could reuse query results.}}
+\newcommand{\capture}{\project{StreamSync --- Browser recording and recovery}{Python, FastAPI, Playwright, SQLite}{
+\item Recorded browser media in five-second segments and saved checksums and SQLite metadata before acknowledging each write.
+\item Built a startup check that scans recording journals, flags damaged segments and recovers usable footage after an interruption.}}
+\newcommand{\cut}{\project{\repo{MeldCut}{MeldCut} --- Video editing workspace}{Python, FastAPI, React, TypeScript}{
+\item Connected a React timeline editor to a FastAPI service so creators can adjust clips, captions and narration before rendering.
+\item Shared a project manifest between the editor and Python CLI to validate media inputs and reproduce edits with FFmpeg or Remotion.}}
+\newcommand{\trip}{\project{\repo{trip-expense-tracker}{TripLedger} --- Group expense tracker}{React, TypeScript, Appwrite}{
+\item Implemented sign-in and shared expense tracking with Appwrite so travellers can record purchases and review group activity.
+\item Calculated each member's share and simplified outstanding debts into a list of payments.}}
+\newcommand{\travel}{\project{\repo{TravelQuest}{TravelQuest} --- Itinerary planner}{JavaScript, REST APIs}{
+\item Combined Google Maps, OpenWeather and Eventbrite data to show places, weather and events together in a personalised itinerary.}}
+\newcommand{\hack}{\heading{Hackathon}
+\textbf{\repo{Gasless-Forwarder}{HackIITK 2025} --- Team lead and backend developer}\hfill February 2025\par
+Led a team selected for the 54-team final from over 7,000 registrations. Built an EIP-712 relayer so users could transfer tokens without holding ETH for gas.\par}
+\newcommand{\certs}{\heading{Credentials}
+Microsoft Azure Fundamentals (AZ-900) \enspace|\enspace Google Cloud Digital Leader\par}
