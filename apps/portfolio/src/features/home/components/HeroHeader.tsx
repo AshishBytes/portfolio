@@ -24,7 +24,7 @@ export function HeroHeader() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="pb-7 pt-9 sm:pb-9 sm:pt-12 lg:pt-16"
+      className="pb-5 pt-7 sm:pb-7 sm:pt-9 lg:pt-11"
     >
       <Container>
         <div className="max-w-4xl">

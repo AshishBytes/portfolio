@@ -30,7 +30,9 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
             </Badge>
           )}
           <Badge tone="accent">{project.category}</Badge>
-          <span className="text-xs text-subtle">{project.period}</span>
+          <span className="shrink-0 whitespace-nowrap text-xs text-subtle">
+            {project.period}
+          </span>
         </div>
         <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">
           {project.title}

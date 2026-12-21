@@ -9,7 +9,7 @@ const selectedProjects = projects.filter((project) => project.featured);
 
 export function SelectedWorks() {
   return (
-    <section aria-labelledby="selected-works-title" className="py-12 sm:py-16">
+    <section aria-labelledby="selected-works-title" className="py-9 sm:py-14">
       <Reveal>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading

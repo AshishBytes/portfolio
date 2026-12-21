@@ -18,7 +18,7 @@ export function MeldSection() {
     <section
       aria-labelledby="meld-heading"
       id="meld"
-      className="py-12 sm:py-16"
+      className="py-9 sm:py-14"
     >
       <Reveal>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -65,7 +65,9 @@ export function MeldSection() {
                     </Badge>
                   )}
                   <Badge tone="accent">{product.category}</Badge>
-                  <span className="text-xs text-subtle">{product.period}</span>
+                  <span className="shrink-0 whitespace-nowrap text-xs text-subtle">
+                    {product.period}
+                  </span>
                 </div>
                 <Link
                   className="mt-4 block transition-colors hover:text-accent"
