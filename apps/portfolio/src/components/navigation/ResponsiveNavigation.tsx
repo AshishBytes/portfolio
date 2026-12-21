@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { Link } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
@@ -18,26 +18,40 @@ const primaryLinks = [
 ];
 
 function ThemeButton() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, preference, toggleTheme } = useTheme();
   const { startTransition } = useViewTransition();
   const Icon = theme === "light" ? Moon : Sun;
+  const nextTheme = theme === "light" ? "dark" : "light";
+  const label = `Switch to ${nextTheme} mode`;
+  const title =
+    preference === "system"
+      ? `Following system theme (${theme}) — click to switch to ${nextTheme}`
+      : label;
 
   const handleThemeToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const { clientX, clientY } = event;
 
-    startTransition(() => {
-      toggleTheme();
-    }, { x: clientX, y: clientY });
+    startTransition(
+      () => {
+        toggleTheme();
+      },
+      { x: clientX, y: clientY },
+    );
   };
 
   return (
     <button
       type="button"
       onClick={handleThemeToggle}
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition-all duration-300 hover:text-ink hover:scale-110"
+      aria-label={label}
+      title={title}
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition-all duration-300 hover:scale-105 hover:text-ink active:scale-95"
     >
-      <Icon aria-hidden="true" size={17} className="transition-transform duration-300" />
+      <Icon
+        aria-hidden="true"
+        size={17}
+        className="transition-transform duration-300"
+      />
     </button>
   );
 }
@@ -51,6 +65,17 @@ function HeaderContents() {
     damping: 30,
     restDelta: 0.001,
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
     <>

@@ -148,11 +148,11 @@ textarea:focus-visible {
 }
 
 /* Dark mode specific layering */
-html.dark ::view-transition-old(root) {
+:root[data-theme="dark"] ::view-transition-old(root) {
   z-index: 1;
 }
 
-html.dark ::view-transition-new(root) {
+:root[data-theme="dark"] ::view-transition-new(root) {
   z-index: 2147483646;
 }
 

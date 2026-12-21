@@ -92,6 +92,32 @@ test("theme toggle updates and persists the selected theme", async ({
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+test("opens in dark mode when system prefers dark and respects manual light override", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    colorScheme: "dark",
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    "content",
+    "#151412",
+  );
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    "content",
+    "#faf9f6",
+  );
+  await context.close();
+});
+
 test("contact form validation and honest mailto fallback work", async ({
   page,
 }) => {
