@@ -1,0 +1,29 @@
+# Ashish Singh — Ashish Bytes
+
+> Software engineer focused on backend systems, distributed services, automation pipelines, and developer tools.
+
+## About
+- Name: Ashish Singh
+- Brand: Ashish Bytes
+- Location: Gwalior, Madhya Pradesh, India
+- Website: https://ashishbytes.vercel.app
+- Links: https://ashishlinks.vercel.app
+- Email: official.ashishbytes@gmail.com
+- Resume: https://ashishbytes.vercel.app/documents/Ashish_Singh_Resume.pdf
+
+## Key Pages
+- [Home](https://ashishbytes.vercel.app/): Overview of profile, experience, selected works, Meld product suite, and publications.
+- [About](https://ashishbytes.vercel.app/about): Engineering focus areas, education, and background.
+- [Experience](https://ashishbytes.vercel.app/experience): Selected professional experience.
+- [Projects](https://ashishbytes.vercel.app/projects): Directory of pinned, active, and completed engineering projects.
+- [Skills](https://ashishbytes.vercel.app/skills): Tools and areas of practice.
+- [Publications](https://ashishbytes.vercel.app/publications): Research and applied work.
+- [Resume](https://ashishbytes.vercel.app/resume): Concise record of experience and education.
+- [Contact](https://ashishbytes.vercel.app/contact): Direct email and professional profiles.
+
+## Featured Projects
+- [Reef Bot](https://ashishbytes.vercel.app/projects/reef-platform): Verified Discord bot serving 585K+ users across 850+ servers.
+- [MeldHop](https://ashishbytes.vercel.app/projects/meldhop): Local-first tool in the Meld by AshishBytes suite.
+- [MeldCut](https://ashishbytes.vercel.app/projects/meldcut): Local-first media tool in the Meld by AshishBytes suite.
+- [StreamSync Capture Studio](https://ashishbytes.vercel.app/projects/streamsync-capture-studio): Crash-safe WebM capture with SHA-256 chunk journaling.
+- [DocQA Tutor](https://ashishbytes.vercel.app/projects/docqa-tutor): Offline academic tutor and document QA system.

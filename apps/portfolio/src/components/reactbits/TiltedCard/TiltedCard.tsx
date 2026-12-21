@@ -22,6 +22,7 @@ export interface TiltedCardLayerProps {
 export interface TiltedCardProps {
   imageSrc?: string;
   imageClassName?: string;
+  fetchPriority?: 'high' | 'low' | 'auto';
   altText?: string;
   captionText?: string;
   containerHeight?: number | string;
@@ -147,6 +148,7 @@ export const TiltedCardLayer = ({ depth = 20, className = '', style, children }:
 const TiltedCard = ({
   imageSrc,
   imageClassName = '',
+  fetchPriority,
   altText = 'Tilted card image',
   captionText = '',
   containerHeight = '300px',
@@ -596,6 +598,7 @@ const TiltedCard = ({
               className={`pointer-events-none absolute block max-w-none object-cover ${imageClassName}`.trim()}
               src={imageSrc}
               alt={altText}
+              fetchPriority={fetchPriority}
               draggable={false}
               style={
                 {
