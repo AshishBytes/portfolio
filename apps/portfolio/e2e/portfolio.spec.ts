@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder as PlaywrightAxeBuilder } from "@axe-core/playwright";
 
+type AxePage = ConstructorParameters<typeof PlaywrightAxeBuilder>[0]["page"];
+
 test("public pages load prerendered content and route metadata", async ({
   page,
 }) => {
@@ -228,7 +230,9 @@ test("all public pages pass axe checks in light and dark themes", async ({
       page.getByRole("heading", { level: 1, name: heading }),
     ).toBeVisible();
     await expect(page.locator("#main-content h1")).toHaveCount(1);
-    const results = await new PlaywrightAxeBuilder({ page }).analyze();
+    const results = await new PlaywrightAxeBuilder({
+      page: page as unknown as AxePage,
+    }).analyze();
     expect(
       results.violations,
       `${route}: ${JSON.stringify(results.violations.map(({ id, help }) => ({ id, help })))}`,
@@ -247,7 +251,9 @@ test("all public pages pass axe checks in light and dark themes", async ({
     await expect
       .poll(() => page.locator("html").getAttribute("data-theme"))
       .toBe("dark");
-    const results = await new PlaywrightAxeBuilder({ page }).analyze();
+    const results = await new PlaywrightAxeBuilder({
+      page: page as unknown as AxePage,
+    }).analyze();
     expect(
       results.violations,
       `dark ${route}: ${JSON.stringify(results.violations.map(({ id, help }) => ({ id, help })))}`,
