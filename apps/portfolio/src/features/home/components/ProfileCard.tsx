@@ -12,6 +12,7 @@ export function ProfileCard() {
       <TiltedCard
         imageSrc={profile.image}
         imageClassName="object-[center_28%]"
+        fetchPriority="high"
         altText={profile.name}
         captionText={profile.name}
         containerWidth="100%"

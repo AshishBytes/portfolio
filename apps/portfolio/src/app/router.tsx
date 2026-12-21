@@ -2,13 +2,13 @@ import { Route, Routes } from "react-router-dom";
 import { Suspense } from "react";
 import { blogLive } from "../content/articles";
 import { Container } from "../components/ui/Container";
+import { HomePage } from "../pages/HomePage";
 import {
   AboutPage,
   AchievementsPage,
   ArticlesPage,
   ContactPage,
   ExperiencePage,
-  HomePage,
   NotFoundPage,
   ProjectDetailPage,
   ProjectsPage,
@@ -22,7 +22,7 @@ export function PortfolioRouter() {
   return (
     <Suspense
       fallback={
-        <Container className="py-20">
+        <Container className="flex min-h-[65vh] items-start py-20">
           <output aria-live="polite" className="text-sm text-muted">
             Loading page…
           </output>

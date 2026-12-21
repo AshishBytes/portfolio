@@ -22,7 +22,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       easing="ease-out"
       layer="front"
     >
-      <div className="relative min-h-screen overflow-x-clip bg-page text-ink">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-page text-ink">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--accent)_7%,transparent),transparent_70%)]"
@@ -38,7 +38,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <RouteEffects />
         <SeoSync />
         <ResponsiveNavigation />
-        <main id="main-content" className="relative min-h-[65vh]" tabIndex={-1}>
+        <main
+          id="main-content"
+          className="relative min-h-[65vh] flex-1"
+          tabIndex={-1}
+        >
           {children}
         </main>
         <Footer />

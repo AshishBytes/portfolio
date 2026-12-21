@@ -25,9 +25,13 @@ export function useViewTransition() {
       ).matches;
 
       // Check if View Transitions API is supported
+      const viewTransitionDoc = document as Document & {
+        startViewTransition?: (callback: () => void | Promise<void>) => {
+          finished: Promise<void>;
+        };
+      };
       const supportsViewTransitions =
-        "startViewTransition" in document &&
-        typeof (document as any).startViewTransition === "function";
+        typeof viewTransitionDoc.startViewTransition === "function";
 
       // If reduced motion, just run the callback immediately
       if (prefersReducedMotion) {
@@ -62,14 +66,14 @@ export function useViewTransition() {
       }
 
       // Start the view transition
-      const transition = (document as any).startViewTransition(async () => {
+      const transition = viewTransitionDoc.startViewTransition!(async () => {
         await callback();
       });
 
       // Wait for the transition to finish
       try {
         await transition.finished;
-      } catch (error) {
+      } catch {
         // Transition was skipped or interrupted, that's okay
       }
     },

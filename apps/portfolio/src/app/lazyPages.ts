@@ -1,7 +1,5 @@
 import { lazy } from "react";
 
-const loadHome = () =>
-  import("../pages/HomePage").then(({ HomePage }) => ({ default: HomePage }));
 const loadAbout = () =>
   import("../pages/AboutPage").then(({ AboutPage }) => ({
     default: AboutPage,
@@ -51,7 +49,6 @@ const loadNotFound = () =>
     default: NotFoundPage,
   }));
 
-export const HomePage = lazy(loadHome);
 export const AboutPage = lazy(loadAbout);
 export const ExperiencePage = lazy(loadExperience);
 export const ProjectsPage = lazy(loadProjects);
@@ -67,7 +64,6 @@ export const NotFoundPage = lazy(loadNotFound);
 
 export function preloadPages() {
   return Promise.all([
-    loadHome(),
     loadAbout(),
     loadExperience(),
     loadProjects(),

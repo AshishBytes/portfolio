@@ -45,8 +45,8 @@
     </text>
 
     <!-- Title -->
-    <text x="0" y="32" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" fill="white" letter-spacing="-1.5">
-      StreamSync Recorder
+    <text x="0" y="32" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="800" fill="white" letter-spacing="-1.5">
+      StreamSync Capture Studio
     </text>
 
     <!-- Subtitle -->

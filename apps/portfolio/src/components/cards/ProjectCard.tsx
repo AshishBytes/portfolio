@@ -25,7 +25,7 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
             </Badge>
           )}
           {project.experiment && (
-            <Badge className="bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-400">
+            <Badge className="border border-amber-200/80 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/70 dark:text-amber-300">
               Currently Working
             </Badge>
           )}

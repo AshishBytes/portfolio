@@ -28,10 +28,10 @@ export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
         trigger="load"
         animateBy="words"
         direction="bottom"
-        delay={22}
-        stepDuration={0.3}
-        blur={5}
-        distance={12}
+        delay={12}
+        stepDuration={0.2}
+        blur={3}
+        distance={8}
         className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8"
       />
     </Container>

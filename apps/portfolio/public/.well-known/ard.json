@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:ashishbytes:portfolio:llms-txt",
+      "displayName": "Ashish Singh Portfolio Summary (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://ashishbytes.vercel.app/llms.txt",
+      "representativeQueries": [
+        "Who is Ashish Singh and what systems has he built?",
+        "What projects are in the Meld by AshishBytes suite?",
+        "How can I contact Ashish Singh or view his resume?"
+      ]
+    }
+  ]
+}
