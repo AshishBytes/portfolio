@@ -67,7 +67,7 @@ export function FeaturedPublication() {
   return (
     <section
       aria-labelledby="featured-publication-title"
-      className="py-12 sm:py-16"
+      className="py-9 sm:py-14"
     >
       <Reveal>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">

@@ -12,7 +12,7 @@ export function FeaturedExperience() {
   if (featuredExperience.length === 0) return null;
 
   return (
-    <section aria-labelledby="featured-experience-title" className="py-12 sm:py-16">
+    <section aria-labelledby="featured-experience-title" className="py-9 sm:py-14">
       <Reveal>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
